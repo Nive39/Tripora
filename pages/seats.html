@@ -1,0 +1,631 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tripora | Seat Selection</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/background-theme.css">
+
+    <style>
+        .seat-mode-section {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .seat-mode-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .seat-mode-button {
+            border: 1px solid #d5d5d5;
+            background: #fff;
+            color: #202124;
+            padding: 11px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .seat-mode-button.active {
+            background: #d9534f;
+            border-color: #d9534f;
+            color: #fff;
+        }
+
+        .preference-section {
+            margin: 20px 0;
+            padding: 18px;
+            border: 1px solid #e3e3e3;
+            border-radius: 12px;
+            background: #fff;
+        }
+
+        .preference-section h3 {
+            margin-bottom: 8px;
+        }
+
+        .preference-section > p {
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .preference-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px;
+        }
+
+        .preference-item {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .preference-item select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            background: #fff;
+            color: #202124;
+        }
+
+        .preference-note {
+            margin-top: 12px;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .seat-message {
+            padding: 12px;
+            border-radius: 8px;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .seat-message.error {
+            background: #fff0ef;
+            color: #a12620;
+        }
+
+        .seat-message.success {
+            background: #eaf7ed;
+            color: #216b35;
+        }
+
+        .seat-message.info {
+            background: #eef4ff;
+            color: #244d86;
+        }
+
+        .seat-legend > div {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .seat-legend .legend-seat {
+            display: inline-block;
+            width: 17px;
+            height: 17px;
+            border-radius: 4px;
+        }
+
+        .seat-legend .legend-seat.available {
+            background: #e7f5eb;
+            border: 1px solid #39834c;
+        }
+
+        .seat-legend .legend-seat.booked {
+            background: #e4e4e4;
+            border: 1px solid #999;
+        }
+
+        .seat-legend .legend-seat.selected {
+            background: #d9534f;
+            border: 1px solid #b8322e;
+        }
+
+        .seat-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .seat-mode-description {
+            color: #666;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .seat-mode-section {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .seat-mode-buttons {
+                width: 100%;
+            }
+
+            .seat-mode-button {
+                flex: 1;
+            }
+        }
+
+/* =====================================
+   TRIPORA - BUS & TRAIN SEAT LAYOUT FIX
+===================================== */
+
+#seatContainer {
+    width: 100%;
+    max-width: 520px;
+    margin: 25px auto;
+    padding: 22px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-sizing: border-box;
+}
+
+/* Each row */
+#seatContainer .seat-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        minmax(24px, 0.65fr)
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+    align-items: center;
+    justify-items: center;
+    gap: 9px;
+}
+
+/* All seats same size */
+#seatContainer .seat {
+    width: 100%;
+    max-width: 68px;
+    height: 52px;
+    min-width: 0;
+    padding: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    white-space: pre-line;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    border-radius: 9px;
+    border: 1.5px solid #39834c;
+    background: #e7f5eb;
+    color: #247342;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: 0.2s ease;
+}
+
+/* Available */
+#seatContainer .seat.available {
+    background: #e7f5eb;
+    color: #247342;
+    border-color: #39834c;
+}
+
+/* Hover */
+#seatContainer .seat.available:hover {
+    background: #d1efda;
+    transform: translateY(-2px);
+}
+
+/* Selected */
+#seatContainer .seat.selected {
+    background: #d9534f;
+    color: #ffffff;
+    border-color: #b8322e;
+}
+
+/* Booked */
+#seatContainer .seat.booked {
+    background: #dedede;
+    color: #999999;
+    border-color: #c5c5c5;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* Aisle */
+#seatContainer .seat-aisle {
+    width: 100%;
+    min-height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#seatContainer .seat-aisle::after {
+    content: "";
+    width: 2px;
+    height: 75%;
+    background: #d8dce2;
+    border-radius: 5px;
+}
+
+/* Bus / Train front */
+#vehicleFront {
+    width: 100%;
+    max-width: 520px;
+    margin: 20px auto 0;
+    padding: 13px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #555;
+    background: #edf0f4;
+    border: 1px solid #dce1e7;
+    border-radius: 12px 12px 5px 5px;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    #seatContainer {
+        padding: 15px 8px;
+        gap: 11px;
+    }
+
+    #seatContainer .seat-row {
+        gap: 6px;
+    }
+
+    #seatContainer .seat {
+        height: 45px;
+        font-size: 11px;
+    }
+
+    #seatContainer .seat-aisle {
+        min-height: 25px;
+    }
+}
+
+header.navbar .nav-links a {
+    display: inline-block !important;
+    padding: 10px 18px !important;
+    background: #f4f5f7 !important;
+    color: #202124 !important;
+    border: 1px solid #e0e0e0 !important;
+    border-radius: 8px !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+}
+
+header.navbar .nav-links a:hover {
+    background: #d9534f !important;
+    color: #ffffff !important;
+    border-color: #d9534f !important;
+}
+
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <a href="../index.html" class="logo">
+            Tripora
+        </a>
+
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="../bus.html">Bus</a>
+            <a href="../train.html">Train</a>
+            <a href="bookings.html">My Bookings</a>
+        </nav>
+
+    </header>
+
+
+    <!-- SEAT PAGE -->
+    <main class="seat-page">
+
+        <div class="seat-heading">
+
+            <span class="seat-tag">
+                STEP 1 OF 4
+            </span>
+
+            <h1 id="pageTitle">
+                Select Your Seats
+            </h1>
+
+            <p id="pageDescription">
+                Choose your preferred seats for a comfortable journey.
+            </p>
+
+        </div>
+
+
+        <!-- JOURNEY DETAILS -->
+        <section class="seat-trip-card">
+
+            <div class="seat-trip-main">
+
+                <span class="seat-small-label">
+                    YOUR JOURNEY
+                </span>
+
+                <h2 id="routeTitle">
+                    Loading Route...
+                </h2>
+
+                <p id="serviceName">
+                    Loading Service...
+                </p>
+
+            </div>
+
+            <div class="seat-trip-info">
+
+                <div>
+                    <span>Travel Date</span>
+                    <strong id="travelDate">--</strong>
+                </div>
+
+                <div>
+                    <span>Passengers</span>
+                    <strong id="passengerInfo">--</strong>
+                </div>
+
+                <div>
+                    <span>Est. Fare / Person</span>
+                    <strong id="seatPrice">--</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEAT SELECTION -->
+        <section class="seat-selection-card">
+
+            <div class="seat-title-row">
+
+                <div>
+                    <h2 id="layoutTitle">
+                        Choose Your Seats
+                    </h2>
+
+                    <p id="layoutDescription">
+                        Select your preferred seats.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- SELECTION MODE -->
+            <div class="seat-mode-section" id="seatModeSection">
+
+                <div>
+                    <h3>Seat Assignment</h3>
+
+                    <p class="seat-mode-description" id="modeDescription">
+                        Choose automatic assignment or select seats manually.
+                    </p>
+                </div>
+
+                <div class="seat-mode-buttons">
+
+                    <button
+                        type="button"
+                        id="manualModeButton"
+                        class="seat-mode-button active">
+
+                        Manual Selection
+
+                    </button>
+
+                    <button
+                        type="button"
+                        id="autoModeButton"
+                        class="seat-mode-button">
+
+                        Auto Assign
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- BERTH PREFERENCES -->
+            <section
+                class="preference-section"
+                id="preferenceSection"
+                hidden>
+
+                <h3>Passenger Berth Preferences</h3>
+
+                <p>
+                    Select the preferred berth for each passenger.
+                    Auto Assign will try to match these preferences.
+                </p>
+
+                <div
+                    class="preference-grid"
+                    id="preferenceContainer">
+
+                </div>
+
+                <p class="preference-note">
+                    Preference is not guaranteed. If a requested berth
+                    is unavailable, Tripora will show a message.
+                </p>
+
+            </section>
+
+
+            <!-- LEGEND -->
+            <div class="seat-legend">
+
+                <div>
+                    <span
+                        class="legend-seat available"
+                        aria-hidden="true">
+                    </span>
+                    Available
+                </div>
+
+                <div>
+                    <span
+                        class="legend-seat booked"
+                        aria-hidden="true">
+                    </span>
+                    Booked
+                </div>
+
+                <div>
+                    <span
+                        class="legend-seat selected"
+                        aria-hidden="true">
+                    </span>
+                    Selected
+                </div>
+
+            </div>
+
+
+            <!-- VEHICLE FRONT -->
+            <div id="vehicleFront" class="vehicle-front">
+                DRIVER
+            </div>
+
+
+            <!-- SEAT CONTAINER -->
+            <div
+                id="seatContainer"
+                class="seat-container"
+                aria-label="Seat selection layout">
+
+            </div>
+
+
+            <!-- BOOKING SUMMARY -->
+            <div class="seat-summary">
+
+                <div class="summary-left">
+
+                    <h3>Selected Seats</h3>
+
+                    <p id="selectedSeatNames">
+                        No seats selected
+                    </p>
+
+                    <span>
+                        <strong id="selectedSeatCount">0</strong>
+                        /
+                        <span id="summaryPassengers">0</span>
+                        seats selected
+                    </span>
+
+                </div>
+
+                <div class="summary-right">
+
+                    <span>Estimated Total Fare</span>
+
+                    <h2 id="seatTotal">
+                        ₹0.00
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- MESSAGE -->
+            <p
+                id="seatMessage"
+                class="seat-message"
+                role="status"
+                aria-live="polite">
+
+                Please select your seats.
+
+            </p>
+
+
+            <!-- ACTION BUTTONS -->
+            <div class="seat-actions">
+
+                <a
+                    href="results.html"
+                    class="back-button"
+                    id="backButton">
+
+                    ← Back to Results
+
+                </a>
+
+                <button
+                    type="button"
+                    id="continueButton"
+                    class="continue-button"
+                    disabled>
+
+                    Continue →
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>
+            © 2026 Tripora. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/storage.js"></script>
+    <script src="../js/fare.js"></script>
+    <script src="../js/seats.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tripora | Payment</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/payment-coupon.css">
+    <link rel="stylesheet" href="../css/background-theme.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="../index.html" class="logo">Tripora</a>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="bookings.html">My Bookings</a>
+        </nav>
+    </header>
+
+    <main class="payment-page">
+
+        <div class="payment-heading">
+            <span class="payment-tag">STEP 3 OF 4</span>
+            <h1>Complete Your Payment</h1>
+            <p>Choose your preferred payment method.</p>
+        </div>
+
+        <div class="payment-content">
+
+            <!-- PAYMENT METHODS -->
+            <section class="payment-method-section">
+
+                <h2>Payment Methods</h2>
+
+                <p class="payment-subtitle">
+                    Select one payment option to continue.
+                </p>
+
+                <form id="paymentForm">
+
+                    <!-- UPI -->
+                    <label class="payment-option">
+
+                        <input type="radio"
+                               name="paymentMethod"
+                               value="UPI"
+                               checked>
+
+                        <div class="payment-option-content">
+                            <div class="payment-icon">📱</div>
+
+                            <div>
+                                <h3>UPI Payment</h3>
+                                <p>Google Pay, PhonePe, Paytm (demo)</p>
+                            </div>
+                        </div>
+
+                    </label>
+
+                    <!-- CARD -->
+                    <label class="payment-option">
+
+                        <input type="radio"
+                               name="paymentMethod"
+                               value="Card">
+
+                        <div class="payment-option-content">
+                            <div class="payment-icon">💳</div>
+
+                            <div>
+                                <h3>Debit / Credit Card</h3>
+                                <p>Visa, Mastercard, RuPay (demo)</p>
+                            </div>
+                        </div>
+
+                    </label>
+
+                    <!-- NET BANKING -->
+                    <label class="payment-option">
+
+                        <input type="radio"
+                               name="paymentMethod"
+                               value="Net Banking">
+
+                        <div class="payment-option-content">
+                            <div class="payment-icon">🏦</div>
+
+                            <div>
+                                <h3>Net Banking</h3>
+                                <p>Choose your bank (demo)</p>
+                            </div>
+                        </div>
+
+                    </label>
+
+                    <!-- PAY LATER -->
+                    <label class="payment-option">
+
+                        <input type="radio"
+                               name="paymentMethod"
+                               value="Cash">
+
+                        <div class="payment-option-content">
+                            <div class="payment-icon">💵</div>
+
+                            <div>
+                                <h3>Pay Later</h3>
+                                <p>Demo option – no actual collection</p>
+                            </div>
+                        </div>
+
+                    </label>
+
+                    <!-- PAYMENT INPUT -->
+                    <div id="paymentDetails" class="payment-details">
+
+                        <label for="paymentInput"
+                               id="paymentInputLabel">
+                            UPI ID
+                        </label>
+
+                        <input type="text"
+                               id="paymentInput"
+                               placeholder="example@upi"
+                               autocomplete="off">
+
+                        <p id="paymentHint">
+                            Enter a demo UPI ID.
+                        </p>
+
+                    </div>
+
+                    <p id="paymentMessage"
+                       class="payment-message"
+                       aria-live="polite"></p>
+
+                    <div class="payment-actions">
+
+                        <a href="passengers.html"
+                           class="payment-back">
+                            ← Back
+                        </a>
+
+                        <button type="submit" id="payButton">
+                            Pay Now
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- BOOKING SUMMARY -->
+            <aside class="payment-summary">
+
+                <h2>Booking Summary</h2>
+
+                <div class="payment-summary-row">
+                    <span>Service</span>
+                    <strong id="paymentService">--</strong>
+                </div>
+
+                <div class="payment-summary-row">
+                    <span>Route</span>
+                    <strong id="paymentRoute">--</strong>
+                </div>
+
+                <div class="payment-summary-row">
+                    <span>Travel Date</span>
+                    <strong id="paymentDate">--</strong>
+                </div>
+
+                <div class="payment-summary-row">
+                    <span>Passengers</span>
+                    <strong id="paymentPassengers">--</strong>
+                </div>
+
+                <div class="payment-summary-row">
+                    <span>Seats</span>
+                    <strong id="paymentSeats">--</strong>
+                </div>
+
+
+                <!-- COUPON SECTION -->
+                <div class="coupon-section">
+
+                    <div class="coupon-heading">
+
+                        <span class="coupon-icon">🎟️</span>
+
+                        <div>
+                            <h3>Apply Coupon</h3>
+                            <p>Enter your offer code and save.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="coupon-input-row">
+
+                        <input type="text"
+                               id="couponInput"
+                               placeholder="Enter coupon code"
+                               maxlength="30"
+                               autocomplete="off"
+                               aria-label="Coupon code">
+
+                        <button type="button" id="applyCoupon">
+                            Apply
+                        </button>
+
+                    </div>
+
+                    <p id="couponMessage"
+                       class="coupon-message"
+                       aria-live="polite"></p>
+
+                    <button type="button"
+                            id="removeCoupon"
+                            class="remove-coupon"
+                            hidden>
+                        Remove Coupon
+                    </button>
+
+                </div>
+
+
+            
+                
+<!-- PASSENGER-WISE FARE BREAKDOWN -->
+<div class="fare-breakdown">
+    <h3>Fare Breakdown</h3>
+
+    <div class="fare-table-wrapper">
+        <table class="fare-table">
+            <thead>
+                <tr>
+                    <th>Passenger</th>
+                    <th>Age</th>
+                    <th>Seat</th>
+                    <th>Base Fare</th>
+                    <th>Discount</th>
+                    <th>Payable</th>
+                </tr>
+            </thead>
+            <tbody id="passengerFareList"></tbody>
+        </table>
+    </div>
+
+    <div class="payment-summary-row">
+        <span>Total Age Savings</span>
+        <strong id="ageDiscountTotal">−</strong>
+    </div>
+
+    <div class="payment-summary-row">
+        <span>Original Fare</span>
+        <strong id="originalFare">₹0</strong>
+    </div>
+
+    <div class="payment-summary-row discount-row"
+         id="discountRow" hidden>
+        <span>Coupon Discount</span>
+        <strong id="discountAmount">−</strong>
+    </div>
+</div>
+
+                <!-- TOTAL AMOUNT -->
+                <div class="payment-total">
+
+                    <span>Total Amount</span>
+
+                    <h2 id="paymentTotal">₹0</h2>
+
+                </div>
+
+
+                <p class="payment-demo-note">
+                    This is a simulated payment for project demonstration.
+                    No money will be deducted.
+                </p>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 Tripora. All Rights Reserved.</p>
+    </footer>
+
+
+    <!-- SCRIPTS -->
+    <script src="../js/fare.js"></script>
+    <script src="../js/payment.js"></script>
+
+</body>
+</html>

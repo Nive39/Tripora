@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Tripora | All Offers</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/offers.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f8f3ef;
+            color: #202124;
+            font-family: "DM Sans", sans-serif;
+        }
+
+        .deals-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 6%;
+            background: white;
+            border-bottom: 1px solid #e8ddd5;
+        }
+
+        .deals-logo {
+            color: #d9534f;
+            font-family: "Manrope", sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .back-home {
+            padding: 10px 18px;
+            background: #202124;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .back-home:hover {
+            background: #b9363e;
+        }
+
+        .deals-banner {
+            padding: 32px 6%;
+            background: linear-gradient(115deg, #202124, #34465a);
+            color: white;
+        }
+
+        .deals-banner h1 {
+            margin: 5px 0 8px;
+            font-family: "Manrope", sans-serif;
+            font-size: clamp(26px, 4vw, 42px);
+            font-weight: 800;
+        }
+
+        .deals-banner p {
+            margin: 0;
+            color: #e2e5e9;
+            font-size: 15px;
+        }
+
+        .deals-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #ffbc9e;
+        }
+
+        .all-deals .offers-header {
+            margin-bottom: 12px;
+        }
+
+        .all-deals .offer-card {
+            min-height: 185px !important;
+        }
+
+        .all-deals .offer-art {
+            right: 18px !important;
+            top: 15px !important;
+        }
+
+        .all-deals .offer-filter {
+            font-family: inherit;
+        }
+
+        @media (max-width: 600px) {
+            .deals-nav {
+                padding: 12px 16px;
+            }
+
+            .deals-banner {
+                padding: 24px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="deals-nav">
+
+        <a href="../index.html" class="deals-logo">
+            Tripora
+        </a>
+
+        <a href="../index.html" class="back-home">
+            ← Back to Home
+        </a>
+
+    </nav>
+
+    <!-- BANNER -->
+
+    <header class="deals-banner">
+
+        <span class="deals-label">
+            TRIPORA DEALS
+        </span>
+
+        <h1>Offers & Special Deals</h1>
+
+        <p>
+            Explore 20 exciting offers for your bus and train journeys.
+        </p>
+
+    </header>
+
+    <!-- ALL OFFERS -->
+
+    <main class="offers-section all-deals">
+
+        <div class="offers-header">
+
+            <div>
+                <h2>Explore Offers</h2>
+                <p>Find the right offer for your journey.</p>
+            </div>
+
+        </div>
+
+        <!-- FILTERS -->
+
+        <div class="offer-filters">
+
+            <button type="button"
+                    class="offer-filter active"
+                    data-filter="ALL">
+                All Offers
+            </button>
+
+            <button type="button"
+                    class="offer-filter"
+                    data-filter="BUS">
+                Bus Offers
+            </button>
+
+            <button type="button"
+                    class="offer-filter"
+                    data-filter="TRAIN">
+                Train Offers
+            </button>
+
+            <button type="button"
+                    class="offer-filter"
+                    data-filter="SPECIAL">
+                Special Offers
+            </button>
+
+        </div>
+
+        <!-- IMPORTANT: data-all="true" -->
+
+        <div class="offers-grid"
+             id="offersGrid"
+             data-all="true">
+        </div>
+
+    </main>
+
+    <!-- OFFER DETAILS POPUP -->
+
+    <div class="offer-modal"
+         id="offerModal"
+         aria-hidden="true">
+
+        <div class="offer-modal-content"
+             role="dialog"
+             aria-modal="true"
+             aria-label="Offer details">
+
+            <button type="button"
+                    class="close-modal"
+                    id="closeModal"
+                    aria-label="Close offer">
+                ×
+            </button>
+
+            <div id="modalBody"></div>
+
+        </div>
+
+    </div>
+
+    <script src="../js/offers.js"></script>
+
+</body>
+</html>

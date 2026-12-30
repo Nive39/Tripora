@@ -1,0 +1,331 @@
+/* ========================================
+   TRIPORA - PAYMENT COUPON
+======================================== */
+
+.coupon-section {
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px dashed #d9534f;
+    border-radius: 16px;
+    background: linear-gradient(
+        135deg,
+        #fff4eb,
+        #fff9f5
+    );
+}
+
+.coupon-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.coupon-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    background: #ffe1d5;
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.coupon-heading h3 {
+    margin: 0 0 4px;
+    color: #202124;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.coupon-heading p {
+    margin: 0;
+    color: #71635e;
+    font-size: 13px;
+}
+
+.coupon-input-row {
+    display: flex;
+    gap: 8px;
+}
+
+#couponInput {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #e0c8bc;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #202124;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+#couponInput::placeholder {
+    color: #999;
+    font-weight: 400;
+    text-transform: none;
+}
+
+#couponInput:focus {
+    border-color: #d9534f;
+    box-shadow: 0 0 0 3px rgba(217, 83, 79, 0.12);
+}
+
+#applyCoupon {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #d9534f;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#applyCoupon:hover {
+    background: #b83d39;
+    transform: translateY(-1px);
+}
+
+#applyCoupon:disabled {
+    background: #b7aaa5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.coupon-message {
+    margin: 10px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.coupon-message:empty {
+    display: none;
+}
+
+.coupon-message.success {
+    color: #198754;
+    font-weight: 600;
+}
+
+.coupon-message.error {
+    color: #c62828;
+    font-weight: 600;
+}
+
+.coupon-message.normal {
+    color: #666;
+}
+
+.remove-coupon {
+    margin-top: 8px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #b83d39;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.fare-breakdown {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.discount-row,
+.discount-row strong {
+    color: #198754;
+}
+
+.payment-total {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 2px solid #e6d5cc;
+}
+
+#paymentTotal {
+    color: #d9534f;
+    font-weight: 800;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.payment-details.hidden {
+    display: none;
+}
+
+@media (max-width: 480px) {
+
+    .coupon-section {
+        padding: 15px;
+    }
+
+    #applyCoupon {
+        padding: 10px 14px;
+    }
+
+}
+.passenger-fare-item {
+    padding: 14px;
+    margin: 12px 0;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.7);
+}
+
+.passenger-fare-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.passenger-fare-heading span {
+    font-size: 12px;
+    color: #777;
+}
+
+.passenger-final-fare {
+    border-top: 1px solid #ddd;
+    padding-top: 9px;
+    margin-top: 8px;
+}
+
+/* =================================
+   HORIZONTAL FARE TABLE
+================================= */
+
+.fare-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 14px 0;
+}
+
+.fare-table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.fare-table th,
+.fare-table td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid #e8e8e8;
+    white-space: nowrap;
+}
+
+.fare-table th {
+    background: #f5f6f8;
+    color: #202124;
+    font-weight: 700;
+}
+
+.fare-table td {
+    color: #333;
+}
+
+.fare-table .fare-discount {
+    color: #16834a;
+    font-weight: 600;
+}
+
+.fare-table .fare-extra-row td {
+    background: #fafafa;
+    color: #666;
+    font-size: 11px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+}
+
+.fare-breakdown {
+    margin-top: 20px;
+}
+
+.fare-breakdown h3 {
+    margin-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+
+    .fare-table {
+        min-width: 600px;
+    }
+
+}
+.fare-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 12px 0;
+}
+
+.fare-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+    font-size: 13px;
+}
+
+.fare-table th,
+.fare-table td {
+    padding: 10px 8px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.fare-table th {
+    background: #f1f2f4;
+    color: #202124;
+    font-weight: 700;
+}
+
+.fare-table td {
+    white-space: nowrap;
+}
+
+.fare-table .fare-discount {
+    color: #16834a;
+    font-weight: 600;
+}
+
+.fare-extra-row td {
+    font-size: 11px;
+    color: #666;
+}
+#passengerFareList tr {
+    display: table-row !important;
+}
+
+#passengerFareList td {
+    display: table-cell !important;
+    vertical-align: middle;
+    padding: 8px 10px;
+    text-align: center;
+}
+
+#passengerFareList td:first-child {
+    text-align: left;
+}
+
+.fare-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.fare-table th {
+    text-align: center;
+    padding: 8px 10px;
+}

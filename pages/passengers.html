@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tripora | Passenger Details</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/background-theme.css">
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <a href="../index.html" class="logo">✦ Tripora.</a>
+
+    <nav class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="bookings.html">My Bookings</a>
+    </nav>
+</header>
+
+
+        <!-- JOURNEY SUMMARY -->
+        <section class="passenger-trip-card">
+
+            <div>
+                <span class="passenger-small-label">YOUR JOURNEY</span>
+                <h2 id="passengerRoute">Loading route...</h2>
+                <p id="passengerService">Loading service...</p>
+            </div>
+
+            <div class="passenger-trip-info">
+                <span id="passengerDate"></span>
+                <span id="passengerSeatInfo"></span>
+            </div>
+
+        </section>
+
+
+        <div class="passenger-content">
+
+            <!-- PASSENGER FORMS -->
+            <section class="passenger-form-section">
+
+                <div class="passenger-section-heading">
+                    <h2>Traveller Information</h2>
+                    <p>Please enter correct passenger information.</p>
+                </div>
+
+                <form id="passengerForm">
+
+                    <div id="passengerForms"></div>
+
+                    <div class="passenger-form-actions">
+                        <a href="seats.html" class="passenger-back-button">
+                            ← Back to Seats
+                        </a>
+
+                        <button type="submit" class="passenger-continue-button">
+                            Continue to Payment →
+                        </button>
+                    </div>
+
+                    <p id="passengerMessage" class="passenger-message"></p>
+
+                </form>
+
+            </section>
+
+
+            <!-- BOOKING SUMMARY -->
+            <aside class="passenger-summary">
+
+                <h2>Booking Summary</h2>
+
+                <div class="passenger-summary-row">
+                    <span>Service</span>
+                    <strong id="summaryService">--</strong>
+                </div>
+
+                <div class="passenger-summary-row">
+                    <span>Journey</span>
+                    <strong id="summaryRoute">--</strong>
+                </div>
+
+                <div class="passenger-summary-row">
+                    <span>Travel Date</span>
+                    <strong id="summaryDate">--</strong>
+                </div>
+
+                <div class="passenger-summary-row">
+                    <span>Passengers</span>
+                    <strong id="summaryCount">--</strong>
+                </div>
+
+                <div class="passenger-summary-row">
+                    <span>Selected Seats</span>
+                    <strong id="summarySeats">--</strong>
+                </div>
+
+                <div class="passenger-summary-total">
+                    <span>Total Amount</span>
+                    <h2 id="summaryTotal">₹0</h2>
+                </div>
+
+                <p class="passenger-demo-note">
+                    Demo booking only. No actual payment will be collected.
+                </p>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+        <p>© 2026 Tripora. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../js/fare.js"></script>
+    <script src="../js/passengers.js"></script>
+
+</body>
+</html>

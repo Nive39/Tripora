@@ -1,0 +1,1130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tripora | My Bookings</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #192d46;
+            --navy-light: #263e5d;
+            --navy-soft: #344d6c;
+            --coral: #f1664c;
+            --coral-dark: #dc513b;
+            --background: #f3f5f8;
+            --white: #ffffff;
+            --text: #253247;
+            --muted: #8993a2;
+            --border: #e9edf2;
+            --green: #21966c;
+            --orange: #d99435;
+            --purple: #8064b5;
+            --shadow: 0 10px 35px rgba(25, 45, 70, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        button, select {
+            font-family: inherit;
+        }
+
+        /* NAVBAR */
+
+        .bookings-navbar {
+            min-height: 76px;
+            padding: 0 7%;
+            background: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(15, 32, 52, 0.12);
+        }
+
+        .brand-logo {
+            font-family: "Manrope", sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .brand-logo span {
+            color: var(--coral);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+        }
+
+        .nav-links a {
+            color: #c7d0dc;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.25s;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--white);
+        }
+
+        .nav-links a.active::after {
+            content: "";
+            position: absolute;
+            bottom: -28px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--coral);
+            border-radius: 5px;
+        }
+
+        /* PAGE HEADING */
+
+        .page-heading {
+            padding: 25px 7% 5px;
+        }
+
+        .heading-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--coral-dark);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 9px;
+        }
+
+        .heading-label i {
+            font-size: 12px;
+        }
+
+        .page-heading h1 {
+            font-family: "Manrope", sans-serif;
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--navy);
+            letter-spacing: -0.8px;
+        }
+
+        .page-heading p {
+            margin-top: 7px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* MAIN LAYOUT */
+
+        .account-layout {
+            width: 86%;
+            max-width: 1400px;
+            margin: 10px auto 70px;
+            display: grid;
+            grid-template-columns: 270px minmax(0, 1fr);
+            gap: 12px;
+            align-items: start;
+        }
+
+        /* SIDEBAR */
+
+        .profile-sidebar {
+            background: var(--navy);
+            border-radius: 20px;
+            padding: 17px;
+            box-shadow: 0 15px 35px rgba(25, 45, 70, 0.13);
+            position: sticky;
+            top: 98px;
+        }
+
+        .profile-banner {
+            background: linear-gradient(145deg, #2b4668, #1c334f);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 15px;
+            padding: 23px 18px;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .profile-banner::before,
+        .profile-banner::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 50%;
+        }
+
+        .profile-banner::before {
+            width: 145px;
+            height: 145px;
+            right: -65px;
+            top: -65px;
+        }
+
+        .profile-banner::after {
+            width: 100px;
+            height: 100px;
+            right: -40px;
+            top: -42px;
+        }
+
+        .profile-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 15px;
+            background: var(--coral);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 7px 18px rgba(241, 102, 76, 0.25);
+        }
+
+        .profile-banner h3 {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 1;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-banner p {
+            font-size: 11px;
+            color: #c2cedc;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sidebar-heading {
+            color: #8293a8;
+            font-size: 9px;
+            letter-spacing: 1.6px;
+            font-weight: 800;
+            padding: 0 12px;
+            margin-bottom: 12px;
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .profile-menu {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            border: 1px solid transparent;
+            background: transparent;
+            padding: 14px 13px;
+            border-radius: 11px;
+            text-align: left;
+            color: #b9c5d3;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .profile-menu i {
+            width: 20px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .profile-menu:hover {
+            background: rgba(255,255,255,0.07);
+            color: white;
+            transform: translateX(3px);
+        }
+
+        .profile-menu.active {
+            background: var(--coral);
+            color: white;
+            font-weight: 800;
+            box-shadow: 0 7px 18px rgba(241, 102, 76, 0.2);
+        }
+
+        /* RIGHT CONTENT */
+
+        .bookings-page {
+            min-width: 0;
+        }
+
+        .booking-content,
+        .feature-panel {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+            min-height: 480px;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 26px;
+        }
+
+        .content-header h2 {
+            font-family: "Manrope", sans-serif;
+            font-size: 21px;
+            color: var(--navy);
+            font-weight: 800;
+            letter-spacing: -0.4px;
+        }
+
+        .content-header p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .header-icon {
+            width: 48px;
+            height: 48px;
+            background: #fff0eb;
+            color: var(--coral);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            font-size: 19px;
+        }
+
+        /* STATISTICS */
+
+        .booking-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 13px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 18px 15px;
+            border-radius: 14px;
+            transition: 0.25s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::after {
+            content: "";
+            position: absolute;
+            width: 65px;
+            height: 65px;
+            right: -28px;
+            bottom: -32px;
+            border-radius: 50%;
+            background: #f5f7fa;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 23px rgba(25,45,70,0.08);
+            border-color: #dce3eb;
+        }
+
+        .stat-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            margin-bottom: 14px;
+            background: #fff0eb;
+            color: var(--coral);
+            font-size: 14px;
+        }
+
+        .stat-card:nth-child(2) .stat-icon {
+            background: #e7f6ef;
+            color: var(--green);
+        }
+
+        .stat-card:nth-child(3) .stat-icon {
+            background: #fff4e2;
+            color: var(--orange);
+        }
+
+        .stat-card:nth-child(4) .stat-icon {
+            background: #f0ebfa;
+            color: var(--purple);
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .stat-card h3 {
+            color: var(--navy);
+            font-size: 25px;
+            font-weight: 800;
+            font-family: "Manrope", sans-serif;
+        }
+
+        /* FILTER */
+
+        .booking-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 19px;
+        }
+
+        .booking-toolbar h3 {
+            color: var(--navy);
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .filter-wrapper {
+            position: relative;
+        }
+
+        .filter-wrapper i {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--coral);
+            font-size: 11px;
+            pointer-events: none;
+        }
+
+        #bookingFilter {
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--text);
+            border-radius: 9px;
+            padding: 11px 13px 11px 33px;
+            outline: none;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            min-width: 145px;
+        }
+
+        #bookingFilter:focus {
+            border-color: var(--coral);
+            box-shadow: 0 0 0 3px rgba(241,102,76,0.09);
+        }
+
+        /* BOOKING LIST */
+
+        #bookingList {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .booking-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 21px;
+            transition: 0.25s;
+        }
+
+        .booking-card:hover {
+            border-color: #f3c5ba;
+            box-shadow: 0 10px 25px rgba(25,45,70,0.06);
+            transform: translateY(-2px);
+        }
+
+        .booking-card-bottom {
+            border-top: 1px solid var(--border);
+            margin-top: 18px;
+            padding-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .booking-card-bottom span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .booking-card-bottom h2 {
+            color: var(--navy);
+            font-size: 20px;
+            margin-top: 4px;
+        }
+
+        .booking-card button {
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state,
+        #emptyBookings,
+        #noFilterResults {
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .empty-state img {
+            width: 155px;
+            max-width: 100%;
+            margin-bottom: 17px;
+        }
+
+        .empty-state h3 {
+            color: var(--navy);
+            font-size: 19px;
+            margin-bottom: 8px;
+            font-family: "Manrope", sans-serif;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* FEATURE PANEL */
+
+        .feature-panel {
+            overflow: hidden;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+            .account-layout {
+                width: 92%;
+                grid-template-columns: 235px minmax(0, 1fr);
+                gap: 17px;
+            }
+
+            .booking-content,
+            .feature-panel {
+                padding: 22px;
+            }
+
+            .booking-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .bookings-navbar {
+                min-height: 68px;
+                padding: 14px 5%;
+                flex-wrap: wrap;
+                gap: 14px;
+            }
+
+            .brand-logo {
+                font-size: 24px;
+            }
+
+            .nav-links {
+                gap: 18px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .nav-links a.active::after {
+                bottom: -9px;
+            }
+
+            .page-heading {
+                padding: 27px 5% 5px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .account-layout {
+                width: 92%;
+                display: flex;
+                flex-direction: column;
+                margin-top: 18px;
+            }
+
+            .profile-sidebar {
+                width: 100%;
+                position: static;
+            }
+
+            .profile-banner {
+                padding: 17px;
+                margin-bottom: 17px;
+            }
+
+            .profile-avatar {
+                width: 44px;
+                height: 44px;
+                margin-bottom: 10px;
+            }
+
+            .sidebar-menu {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .profile-menu {
+                font-size: 11px;
+                padding: 12px 9px;
+                gap: 8px;
+            }
+
+            .bookings-page {
+                width: 100%;
+            }
+
+            .booking-content,
+            .feature-panel {
+                padding: 18px;
+            }
+
+            .content-header h2 {
+                font-size: 19px;
+            }
+
+            .booking-toolbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .booking-card {
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .nav-links {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .booking-stats {
+                gap: 9px;
+            }
+
+            .stat-card {
+                padding: 14px 11px;
+            }
+
+            .stat-card h3 {
+                font-size: 21px;
+            }
+
+            .stat-card p {
+                font-size: 10px;
+            }
+
+            .content-header {
+                align-items: flex-start;
+            }
+
+            .header-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            #bookingFilter {
+                width: 100%;
+            }
+        }
+        /* Reduce only the space between sidebar and right content */
+.account-layout {
+    display: grid !important;
+    grid-template-columns: 250px minmax(0, 1fr) !important;
+    column-gap: 10px !important;
+    gap: 10px !important;
+}
+
+.profile-sidebar {
+    margin-right: 0 !important;
+}
+
+.account-main,
+.booking-content,
+#bookingContent {
+    margin-left: 0 !important;
+}
+/* CANCELLATION CONFIRMATION DIALOG */
+
+.cancellation-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 29, 46, 0.68);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 9999;
+}
+
+.cancellation-modal.show {
+    display: flex;
+}
+
+.cancellation-dialog {
+    width: 100%;
+    max-width: 470px;
+    background: #fff;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+
+.cancellation-dialog h2 {
+    color: var(--navy);
+    font-family: "Manrope", sans-serif;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.cancellation-dialog .dialog-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.cancellation-slab {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 12px;
+    margin-bottom: 9px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.cancellation-slab.active {
+    border: 2px solid var(--coral);
+    background: #fff4f0;
+}
+
+.cancellation-slab strong {
+    color: var(--navy);
+}
+
+.cancellation-calculation {
+    background: #f4f6f9;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.cancellation-calculation div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 12px;
+}
+
+.cancellation-calculation div:last-child {
+    margin-bottom: 0;
+    padding-top: 10px;
+    border-top: 1px solid #dfe5ec;
+    font-weight: 800;
+    color: var(--green);
+}
+
+.cancellation-warning {
+    color: #9b6420;
+    background: #fff6e8;
+    border-radius: 9px;
+    padding: 11px;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 13px;
+}
+
+.cancellation-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.cancellation-dialog-actions button {
+    border: none;
+    border-radius: 9px;
+    padding: 11px 17px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cancel-dialog-close {
+    background: #edf0f4;
+    color: var(--navy);
+}
+
+.cancel-dialog-confirm {
+    background: var(--coral);
+    color: white;
+}
+
+.cancel-dialog-confirm:hover {
+    background: var(--coral-dark);
+}
+
+@media (max-width: 420px) {
+    .cancellation-dialog {
+        padding: 18px;
+    }
+
+    .cancellation-slab {
+        font-size: 10px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    
+    <!-- NAVBAR -->
+
+<header class="bookings-navbar">
+
+    <a href="../index.html" class="brand-logo">
+        Tripora<span></span>
+    </a>
+
+    <nav class="nav-links">
+
+        <a href="../index.html">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
+
+        <a href="bookings.html" class="active">
+            <i class="fa-solid fa-ticket"></i>
+            Bookings
+        </a>
+
+        <a href="help.html">
+            <i class="fa-solid fa-circle-question"></i>
+            Help
+        </a>
+
+    </nav>
+
+</header>
+    <!-- PAGE HEADING -->
+
+    <section class="page-heading">
+
+        <div class="heading-label">
+            <i class="fa-solid fa-chart-line"></i>
+            YOUR TRAVEL SPACE
+        </div>
+
+        <h1>My Travel Dashboard</h1>
+
+        <p>Manage your bookings and explore your travel activity.</p>
+
+    </section>
+
+    <!-- MAIN LAYOUT -->
+
+    <div class="account-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="profile-sidebar">
+
+            <div class="profile-banner">
+
+                <div class="profile-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <h3 id="profileName">Tripora User</h3>
+
+                <p id="memberSince">Your travel account</p>
+
+            </div>
+
+            <p class="sidebar-heading">YOUR DASHBOARD</p>
+
+           <div class="sidebar-menu">
+
+    <!-- MY BOOKINGS -->
+
+    <button class="profile-menu active"
+        data-section="bookings">
+
+        <i class="fa-solid fa-ticket"></i>
+        <span>My Bookings</span>
+
+    </button>
+
+
+    <!-- TRAVEL STATISTICS -->
+
+    <button class="profile-menu"
+        data-section="statistics">
+
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>Travel Statistics</span>
+
+    </button>
+
+
+    <!-- POPULAR ROUTES -->
+
+    <button class="profile-menu"
+        data-section="popular">
+
+        <i class="fa-solid fa-fire"></i>
+        <span>Popular Routes</span>
+
+    </button>
+
+
+    <!-- RECENT SEARCHES -->
+
+    <button class="profile-menu"
+        data-section="recent">
+
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <span>Recent Searches</span>
+
+    </button>
+
+</div>
+        </aside>
+
+        <!-- RIGHT CONTENT -->
+
+        <main class="bookings-page">
+
+            <!-- FEATURE PANEL -->
+
+            <section id="featurePanel" class="feature-panel hidden">
+            </section>
+
+            <!-- MY BOOKINGS CONTENT -->
+
+            <section id="bookingContent" class="booking-content">
+
+                <div class="content-header">
+
+                    <div>
+                        <h2>My Bookings</h2>
+                        <p>All your bus and train bookings in one place.</p>
+                    </div>
+
+                    <button type="button"
+    class="header-icon refresh-bookings"
+    aria-label="Refresh bookings"
+    title="Refresh bookings">
+
+    <i class="fa-solid fa-rotate"></i>
+
+</button>
+                </div>
+
+                <!-- STATISTICS -->
+
+                <div class="booking-stats">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-suitcase"></i>
+                        </div>
+
+                        <p>Total Bookings</p>
+                        <h3 id="totalBookings">0</h3>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+
+                        <p>Confirmed</p>
+                        <h3 id="confirmedBookings">0</h3>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-hourglass-half"></i>
+                        </div>
+
+                        <p>Pending</p>
+                        <h3 id="pendingBookings">0</h3>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-ban"></i>
+                        </div>
+
+                        <p>Cancelled</p>
+                        <h3 id="cancelledBookings">0</h3>
+
+                    </div>
+
+                </div>
+
+                <!-- BOOKING FILTER -->
+
+                <div class="booking-toolbar">
+
+                    <h3>Your Booking History</h3>
+
+                    <div class="filter-wrapper">
+
+                        <i class="fa-solid fa-filter"></i>
+
+                        <select id="bookingFilter">
+    <option value="all">All Bookings</option>
+    <option value="CONFIRMED">Confirmed</option>
+    <option value="PENDING">Pending</option>
+    <option value="CANCELLED">Cancelled</option>
+</select>
+                    </div>
+
+                </div>
+
+                <!-- BOOKING LIST -->
+
+                <div id="bookingList"></div>
+
+                <!-- EMPTY BOOKINGS -->
+
+                <div id="emptyBookings" class="empty-state hidden">
+
+                    <img src="../assets/images/empty-bookings.svg"
+                        alt="No bookings illustration">
+
+                    <h3>No bookings yet!</h3>
+
+                    <p>Your travel journey starts here. Book your first trip.</p>
+
+                </div>
+
+                <!-- NO FILTER RESULTS -->
+
+                <div id="noFilterResults" class="empty-state hidden">
+
+                    <h3>No matching bookings found</h3>
+
+                    <p>Try selecting another booking filter.</p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+    <!-- CANCELLATION CONFIRMATION MODAL -->
+
+<div id="cancellationModal" class="cancellation-modal">
+
+    <div class="cancellation-dialog">
+
+        <div id="cancellationDialogContent"></div>
+
+        <div class="cancellation-dialog-actions">
+
+            <button type="button"
+                class="cancel-dialog-close"
+                id="closeCancellationDialog">
+                Keep Booking
+            </button>
+
+            <button type="button"
+                class="cancel-dialog-confirm"
+                id="confirmCancellation">
+                Confirm Cancellation
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="../js/bookings.js"></script>
+    <script src="../js/travel-features.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,2046 @@
+/* ==========================================
+   TRIPORA - CINEMATIC PEACH HOME PAGE
+========================================== */
+
+:root {
+    --peach: #f4a58b;
+    --coral: #e98268;
+    --cream: #fff4e9;
+    --navy: #23364c;
+    --teal: #4c9997;
+    --dark: #18283b;
+    --white: #ffffff;
+}
+
+/* ==========================================
+   GLOBAL
+========================================== */
+
+.tripora-home,
+.tripora-home * {
+    box-sizing: border-box;
+}
+
+.tripora-home {
+    margin: 0;
+    padding: 0;
+    font-family: "DM Sans", sans-serif;
+    color: var(--navy);
+    background: #fff4e9;
+    overflow-x: hidden;
+}
+
+.tripora-home h1,
+.tripora-home h2,
+.tripora-home h3 {
+    font-family: "Manrope", sans-serif;
+}
+
+.tripora-home a {
+    text-decoration: none;
+}
+
+.tripora-home button,
+.tripora-home input,
+.tripora-home select {
+    font-family: inherit;
+}
+
+.tripora-home button {
+    cursor: pointer;
+}
+
+/* ==========================================
+   NAVBAR
+========================================== */
+
+.tripora-home .navbar {
+    position: relative;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    width: 100%;
+    min-height: 76px;
+
+    padding: 12px 5%;
+
+    background: rgba(255, 245, 235, 0.97);
+
+    border-bottom: 1px solid rgba(233, 130, 104, 0.25);
+
+    box-shadow: 0 4px 20px rgba(35, 54, 76, 0.08);
+
+    backdrop-filter: blur(16px);
+}
+
+.tripora-home .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+
+    color: var(--navy);
+    white-space: nowrap;
+}
+
+.tripora-home .logo-icon {
+    font-size: 27px;
+    margin-right: 4px;
+}
+
+.tripora-home .logo-dot {
+    color: var(--coral);
+}
+
+.tripora-home .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tripora-home .nav-links a {
+    padding: 11px 15px;
+
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 700;
+
+    border-radius: 12px;
+
+    transition: 0.25s ease;
+}
+
+.tripora-home .nav-links a:hover,
+.tripora-home .nav-links a.active {
+    background: #f8d5c5;
+    color: #a83d2e;
+}
+
+.tripora-home .nav-user-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.tripora-home #navUserName {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.tripora-home .nav-button,
+.tripora-home .logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 16px;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: 0.25s ease;
+}
+
+.tripora-home .nav-button {
+    color: white;
+    background: linear-gradient(
+        135deg,
+        #e98268,
+        #d85c48
+    );
+
+    box-shadow: 0 5px 12px rgba(217, 92, 72, 0.25);
+}
+
+.tripora-home .logout-button {
+    background: var(--navy);
+    color: white;
+}
+
+.tripora-home .nav-button:hover,
+.tripora-home .logout-button:hover {
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   CINEMATIC HERO BACKGROUND
+========================================== */
+
+.tripora-home .travel-hero {
+    position: relative;
+    isolation: isolate;
+
+    display: grid;
+    grid-template-columns: minmax(380px, 0.95fr) 1.05fr;
+    align-items: center;
+
+    width: 100%;
+    min-height: 680px;
+
+    padding: 42px 5% 25px;
+    gap: 20px;
+
+    background-color: #edaa91;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(255, 231, 215, 0.93) 0%,
+            rgba(255, 224, 205, 0.78) 30%,
+            rgba(255, 217, 197, 0.22) 58%,
+            rgba(255, 217, 197, 0.02) 100%
+        ),
+        url("../assets/background.png");
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    overflow: visible;
+}
+
+.tripora-home .travel-hero::before,
+.tripora-home .travel-hero::after {
+    content: none;
+    display: none;
+}
+
+.tripora-home .hero-decoration {
+    display: none !important;
+}
+
+/* ==========================================
+   HERO CONTENT
+========================================== */
+
+.tripora-home .travel-hero-content {
+    position: relative;
+    z-index: 5;
+
+    width: 100%;
+    max-width: 570px;
+
+    background: transparent;
+}
+
+.tripora-home .hero-heading {
+    margin-bottom: 24px;
+}
+
+.tripora-home .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+
+    margin: 0 0 14px;
+    padding: 8px 15px;
+
+    background: rgba(255, 244, 233, 0.85);
+    border: 1px solid rgba(217, 92, 72, 0.3);
+
+    border-radius: 30px;
+
+    color: #ad4938;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.tripora-home .hero-heading h1 {
+    margin: 0;
+
+    color: var(--navy);
+
+    font-size: clamp(42px, 4.5vw, 72px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -2.5px;
+
+    text-shadow: 0 2px 12px rgba(255, 244, 233, 0.35);
+}
+
+.tripora-home .hero-heading h1 span {
+    color: #ce503d;
+}
+
+.tripora-home .hero-description {
+    max-width: 460px;
+
+    margin: 14px 0 0;
+
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+
+    color: #39475a;
+}
+
+/* ==========================================
+   BOOKING GLASS CARD
+========================================== */
+
+.tripora-home .booking-glass-card {
+    position: relative;
+    z-index: 10;
+
+    width: 100%;
+    padding: 24px;
+
+    background: rgba(255, 249, 243, 0.96);
+
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 26px;
+
+    box-shadow:
+        0 20px 45px rgba(83, 43, 35, 0.17),
+        0 5px 12px rgba(83, 43, 35, 0.08);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+/* ==========================================
+   BUS / TRAIN TABS
+========================================== */
+
+.tripora-home .booking-tabs {
+    display: flex;
+    gap: 10px;
+
+    padding: 5px;
+    margin-bottom: 20px;
+
+    background: #f5e3d7;
+    border-radius: 16px;
+}
+
+.tripora-home .booking-tab {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    flex: 1;
+    padding: 12px;
+
+    color: var(--navy);
+
+    font-size: 15px;
+    font-weight: 700;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.tripora-home .booking-tab input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.tripora-home .booking-tab.active,
+.tripora-home .booking-tab:has(input:checked) {
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #ee9278,
+        #d96550
+    );
+
+    box-shadow: 0 5px 12px rgba(217, 101, 80, 0.22);
+}
+
+.tripora-home .booking-tab span {
+    font-size: 20px;
+}
+
+/* ==========================================
+   LOCATION ROW
+========================================== */
+
+.tripora-home .booking-location-row {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 14px;
+}
+
+.tripora-home .booking-input {
+    position: relative;
+    min-width: 0;
+}
+
+.tripora-home .booking-input label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #745044;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.tripora-home .input-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    width: 100%;
+    min-height: 49px;
+
+    padding: 0 11px;
+
+    background: #ffffff;
+
+    border: 1.5px solid #ead2c3;
+    border-radius: 13px;
+
+    transition: 0.2s ease;
+}
+
+.tripora-home .input-line:focus-within {
+    border-color: var(--coral);
+
+    box-shadow: 0 0 0 3px rgba(233, 130, 104, 0.15);
+}
+
+.tripora-home .input-line > span {
+    flex-shrink: 0;
+    font-size: 17px;
+}
+
+.tripora-home .input-line input,
+.tripora-home .input-line select {
+    width: 100%;
+    min-width: 0;
+
+    padding: 10px 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: var(--navy);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.tripora-home .input-line input::placeholder {
+    color: #8b8b91;
+    font-weight: 400;
+}
+
+.tripora-home .input-line select {
+    cursor: pointer;
+}
+
+/* ==========================================
+   SWAP BUTTON
+========================================== */
+
+.tripora-home .booking-swap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    margin-top: 21px;
+
+    background: var(--navy);
+    color: white;
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 23px;
+
+    transition: 0.25s ease;
+}
+
+.tripora-home .booking-swap:hover {
+    background: var(--coral);
+    transform: rotate(180deg);
+}
+
+/* ==========================================
+   DATE AND PASSENGERS
+========================================== */
+
+.tripora-home .booking-details-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+
+    margin-bottom: 14px;
+}
+
+.tripora-home .booking-extra-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+
+    margin-bottom: 17px;
+}
+
+.tripora-home .hidden {
+    display: none !important;
+}
+
+/* ==========================================
+   AUTOCOMPLETE
+========================================== */
+
+.tripora-home .station-group {
+    position: relative;
+    z-index: 20;
+}
+
+.tripora-home .station-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    width: 100%;
+
+    z-index: 1000;
+
+    background: white;
+    border-radius: 12px;
+
+    box-shadow: 0 8px 24px rgba(35, 54, 76, 0.18);
+}
+
+.tripora-home .station-suggestions:empty {
+    display: none;
+}
+
+/* ==========================================
+   SEARCH BUTTON
+========================================== */
+
+.tripora-home .booking-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 52px;
+
+    padding: 13px 18px;
+
+    border: none;
+    border-radius: 15px;
+
+    background: linear-gradient(
+        135deg,
+        #ee947a 0%,
+        #df6c53 55%,
+        #ce503d 100%
+    );
+
+    color: white;
+
+    font-size: 16px;
+    font-weight: 800;
+
+    box-shadow: 0 8px 18px rgba(206, 80, 61, 0.27);
+
+    transition: 0.25s ease;
+}
+
+.tripora-home .booking-submit:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 12px 22px rgba(206, 80, 61, 0.32);
+}
+
+.tripora-home .booking-submit span {
+    font-size: 21px;
+}
+
+.tripora-home #searchMessage:empty {
+    display: none;
+}
+
+.tripora-home #searchMessage {
+    margin: 10px 0 0;
+    font-size: 13px;
+}
+
+/* ==========================================
+   RIGHT SIDE CINEMATIC VISUAL
+   Background image contains the artwork
+========================================== */
+
+.tripora-home .travel-art {
+    position: relative;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 350px;
+
+    background: transparent;
+    border: none;
+}
+
+/* No duplicate map or vehicle graphics */
+
+.tripora-home .india-map-card,
+.tripora-home .travel-vehicle {
+    display: none !important;
+}
+
+.tripora-home .art-caption {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 11px 17px;
+
+    background: rgba(35, 54, 76, 0.78);
+    color: white;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    backdrop-filter: blur(10px);
+}
+
+.tripora-home .caption-dot {
+    width: 9px;
+    height: 9px;
+
+    background: #ffb394;
+    border-radius: 50%;
+}
+
+/* ==========================================
+   TRUST BAR
+========================================== */
+
+.tripora-home .hero-trust-bar {
+    position: relative;
+    z-index: 3;
+
+    grid-column: 1 / -1;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+
+    gap: 10px;
+
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px 20px;
+
+    background: rgba(255, 247, 239, 0.93);
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+
+    box-shadow: 0 8px 20px rgba(35, 54, 76, 0.1);
+
+    backdrop-filter: blur(12px);
+}
+
+.tripora-home .hero-trust-bar > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    color: var(--navy);
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.tripora-home .trust-icon {
+    font-size: 22px;
+}
+
+/* ==========================================
+   OFFERS / POPULAR ROUTES SECTIONS
+========================================== */
+
+.tripora-home .offers-section,
+.tripora-home .popular-section {
+    width: 100%;
+    padding: 40px 5%;
+}
+
+.tripora-home .offers-section {
+    background: #fff4e9;
+}
+
+.tripora-home .popular-section {
+    background: #fce8da;
+}
+
+.tripora-home .section-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 23px;
+}
+
+.tripora-home .section-tagline {
+    margin: 0 0 6px;
+
+    color: #b64c38;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.tripora-home .section-title-row h2 {
+    margin: 0;
+
+    color: var(--navy);
+
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.tripora-home .section-title-row > a {
+    color: #ad4938;
+    font-weight: 700;
+}
+
+.tripora-home .offers-label {
+    padding: 8px 14px;
+
+    border-radius: 30px;
+
+    background: #f6d3c1;
+    color: #9e422f;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* ==========================================
+   OFFER CARDS
+========================================== */
+
+.tripora-home .offers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.tripora-home .offer-card {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 230px;
+    padding: 23px;
+
+    border-radius: 22px;
+
+    box-shadow: 0 8px 20px rgba(35, 54, 76, 0.1);
+
+    transition: transform 0.25s ease;
+}
+
+.tripora-home .offer-card:hover {
+    transform: translateY(-5px);
+}
+
+.tripora-home .offer-red {
+    background: linear-gradient(135deg, #e98268, #cb503e);
+    color: white;
+}
+
+.tripora-home .offer-dark {
+    background: linear-gradient(135deg, #344d69, #18283b);
+    color: white;
+}
+
+.tripora-home .offer-light {
+    background: linear-gradient(135deg, #f8c9a8, #f2a784);
+    color: var(--navy);
+}
+
+.tripora-home .offer-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 78%;
+}
+
+.tripora-home .offer-category {
+    display: inline-block;
+
+    padding: 5px 10px;
+
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.tripora-home .offer-content h3 {
+    margin: 12px 0 8px;
+
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.tripora-home .offer-content p {
+    margin: 0 0 15px;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.tripora-home .offer-content a {
+    display: inline-block;
+
+    padding: 9px 13px;
+
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--navy);
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.tripora-home .offer-visual {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+
+    font-size: 58px;
+
+    opacity: 0.9;
+    transform: rotate(-10deg);
+}
+
+.tripora-home .offer-disclaimer {
+    margin: 15px 0 0;
+
+    color: #78655d;
+    font-size: 12px;
+}
+
+/* ==========================================
+   POPULAR ROUTE CARDS
+========================================== */
+
+.tripora-home .route-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.tripora-home .route-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 18px;
+
+    background: #fff9f4;
+
+    border: 1px solid #f0d1bd;
+    border-radius: 17px;
+
+    box-shadow: 0 5px 15px rgba(35, 54, 76, 0.06);
+
+    transition: 0.25s ease;
+}
+
+.tripora-home .route-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--coral);
+}
+
+.tripora-home .route-icon,
+.tripora-home .feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    background: #f8d8c6;
+
+    border-radius: 14px;
+
+    font-size: 25px;
+}
+
+.tripora-home .route-card h3,
+.tripora-home .feature-item h3 {
+    margin: 0 0 4px;
+
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.tripora-home .route-card p,
+.tripora-home .feature-item p {
+    margin: 0;
+
+    color: #657080;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   FEATURES
+========================================== */
+
+.tripora-home .features-section {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+
+    padding: 30px 5%;
+
+    background: #fff4e9;
+}
+
+.tripora-home .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px;
+
+    background: #fffaf5;
+
+    border: 1px solid #efd8c9;
+    border-radius: 16px;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.tripora-home .footer {
+    padding: 30px 5% 20px;
+
+    background: var(--navy);
+    color: white;
+}
+
+.tripora-home .footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.tripora-home .footer .logo {
+    color: white;
+}
+
+.tripora-home .footer-brand p {
+    margin: 5px 0 0;
+    color: #f4d6c7;
+}
+
+.tripora-home .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.tripora-home .footer-links a {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.tripora-home .footer-links a:hover {
+    color: var(--peach);
+}
+
+.tripora-home .disclaimer,
+.tripora-home .copyright {
+    margin: 14px 0 0;
+
+    color: #d4dce5;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .tripora-home .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .tripora-home .travel-hero {
+        grid-template-columns: minmax(350px, 1fr) 0.8fr;
+        padding: 30px 4% 20px;
+    }
+
+    .tripora-home .features-section {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tripora-home .offers-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tripora-home .route-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+    .tripora-home .navbar {
+        padding: 12px 4%;
+        gap: 12px;
+    }
+
+    .tripora-home .logo {
+        font-size: 26px;
+    }
+
+    .tripora-home .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 3px;
+    }
+
+    .tripora-home .nav-links a {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    .tripora-home .nav-user-area {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .tripora-home .travel-hero {
+        grid-template-columns: 1fr;
+
+        min-height: auto;
+
+        padding: 25px 4% 18px;
+
+        background-image:
+            linear-gradient(
+                rgba(255, 231, 215, 0.88),
+                rgba(255, 224, 205, 0.8)
+            ),
+            url("../assets/background.png");
+
+        background-position: center;
+        background-size: cover;
+    }
+
+    .tripora-home .travel-hero-content {
+        max-width: 100%;
+    }
+
+    .tripora-home .hero-heading h1 {
+        font-size: 43px;
+        letter-spacing: -1.5px;
+    }
+
+    .tripora-home .hero-description {
+        font-size: 14px;
+    }
+
+    .tripora-home .booking-glass-card {
+        padding: 18px;
+        border-radius: 20px;
+    }
+
+    .tripora-home .travel-art {
+        min-height: auto;
+    }
+
+    .tripora-home .hero-trust-bar {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 12px;
+    }
+
+    .tripora-home .hero-trust-bar > div {
+        font-size: 12px;
+        justify-content: flex-start;
+    }
+
+    .tripora-home .offers-grid,
+    .tripora-home .route-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tripora-home .features-section {
+        grid-template-columns: 1fr;
+    }
+
+    .tripora-home .section-title-row {
+        flex-wrap: wrap;
+    }
+
+    .tripora-home .footer-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .tripora-home .offers-section,
+    .tripora-home .popular-section {
+        padding: 25px 4%;
+    }
+
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 420px) {
+
+    .tripora-home .booking-location-row {
+        grid-template-columns: 1fr;
+    }
+
+    .tripora-home .booking-swap {
+        justify-self: center;
+        margin: 0;
+    }
+
+    .tripora-home .booking-details-row {
+        grid-template-columns: 1fr;
+    }
+
+    .tripora-home .hero-heading h1 {
+        font-size: 36px;
+    }
+
+    .tripora-home .booking-submit {
+        font-size: 14px;
+    }
+
+}
+/* FIX HOME PAGE BACKGROUND */
+
+.tripora-home .travel-hero {
+    background-color: #f4a58b;
+
+    background-image: url("../assets/tripora-bg.webp") !important;
+
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+
+    min-height: 680px;
+}
+
+.tripora-home .travel-hero::before,
+.tripora-home .travel-hero::after {
+    display: none !important;
+    content: none !important;
+}
+
+.tripora-home .travel-art {
+    background: transparent !important;
+}
+
+.tripora-home .booking-glass-card {
+    background: rgba(255, 249, 243, 0.95);
+}
+/* =====================================
+   TRIPORA - ORIGINAL CINEMATIC BACKGROUND
+===================================== */
+
+.tripora-home .travel-hero {
+    position: relative;
+
+    background-color: #f4a58b;
+
+    background-image: url("../assets/background.png.webp") !important;
+
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+
+    min-height: 720px;
+}
+
+/* Remove old gradient and decorations */
+
+.tripora-home .travel-hero::before,
+.tripora-home .travel-hero::after {
+    content: none !important;
+    display: none !important;
+}
+
+.tripora-home .hero-decoration,
+.tripora-home .india-map-card,
+.tripora-home .travel-vehicle {
+    display: none !important;
+}
+
+/* Keep right side artwork visible */
+
+.tripora-home .travel-art {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Remove unnecessary caption */
+
+.tripora-home .art-caption {
+    display: none !important;
+}
+
+/* Keep booking form visible */
+
+.tripora-home .booking-glass-card {
+    background: rgba(255, 248, 241, 0.94);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+/* TRIPORA HOME BACKGROUND FIX */
+.tripora-home .travel-hero {
+    background: url("../assets/background.png")
+                center center / cover no-repeat !important;
+    min-height: 720px;
+}
+/* =====================================
+   TRIPORA HOME BACKGROUND FIX
+===================================== */
+
+body .travel-hero {
+    background: url("../assets/images/background.png")
+                center center / cover no-repeat !important;
+
+    position: relative;
+    min-height: 850px;
+}
+
+/* Remove old background effects */
+
+body .travel-hero::before,
+body .travel-hero::after {
+    display: none !important;
+    content: none !important;
+}
+
+body .hero-decoration {
+    display: none !important;
+}
+
+/* Remove duplicate map and vehicles */
+
+body .india-map-card,
+body .travel-vehicle,
+body .art-caption {
+    display: none !important;
+}
+
+/* Remove right-side overlay */
+
+body .travel-art {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Booking form */
+
+body .booking-glass-card {
+    background: rgba(255, 248, 241, 0.95) !important;
+    backdrop-filter: blur(12px);
+}
+/* FINAL HOME BACKGROUND FIX */
+
+body .travel-hero {
+    background: url("../assets/images/background.png")
+                center center / cover no-repeat !important;
+
+    min-height: 850px;
+    position: relative;
+    isolation: isolate;
+}
+
+body .travel-hero::before,
+body .travel-hero::after {
+    content: none !important;
+    display: none !important;
+}
+
+body .hero-decoration,
+body .travel-art {
+    display: none !important;
+}
+
+body .booking-glass-card {
+    background: rgba(255, 248, 241, 0.95) !important;
+    backdrop-filter: blur(12px);
+}
+/* FINAL TRIPORA BACKGROUND FIX */
+
+.travel-hero {
+    position: relative !important;
+    background-color: #f4a58b !important;
+    background-image: url("../assets/images/background.png") !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+
+.travel-hero::before,
+.travel-hero::after {
+    display: none !important;
+    content: none !important;
+}
+
+.travel-hero .hero-decoration,
+.travel-hero .travel-art {
+    display: none !important;
+}
+
+.travel-hero .travel-hero-content {
+    position: relative;
+    z-index: 2;
+}
+/* =====================================
+   TRIPORA - FULL SCREEN BACKGROUND
+===================================== */
+
+body .travel-hero {
+    background: url("../assets/images/background.png")
+                center center / 100% 100% no-repeat !important;
+
+    height: calc(100vh - 85px) !important;
+    min-height: 650px !important;
+
+    padding-top: 20px !important;
+    padding-bottom: 15px !important;
+
+    position: relative;
+}
+
+/* Reduce heading size */
+
+body .hero-heading h1 {
+    font-size: clamp(36px, 4vw, 60px) !important;
+    line-height: 1.05 !important;
+    margin: 12px 0 !important;
+}
+
+/* Reduce description spacing */
+
+body .hero-heading p {
+    margin: 8px 0 !important;
+}
+
+/* Compact booking form */
+
+body .booking-glass-card {
+    padding: 18px !important;
+    margin-top: 15px !important;
+    max-width: 580px !important;
+}
+
+/* Reduce form spacing */
+
+body .booking-location-row,
+body .booking-details-row,
+body .booking-extra-row {
+    gap: 10px !important;
+    margin-bottom: 10px !important;
+}
+
+/* Compact input fields */
+
+body .booking-glass-card .input-line {
+    min-height: 42px !important;
+    height: 42px !important;
+}
+
+/* Compact search button */
+
+body .booking-submit {
+    min-height: 45px !important;
+    margin-top: 8px !important;
+}
+
+/* Hide extra graphics */
+
+body .travel-art,
+body .hero-decoration,
+body .hero-trust-bar {
+    display: none !important;
+}
+/* =====================================
+   TRIPORA - ZOOM OUT FULL SCREEN
+===================================== */
+
+body .travel-hero {
+    background-image: url("../assets/images/background.png") !important;
+    background-size: 100% 100% !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+
+    height: calc(100vh - 80px) !important;
+    min-height: 620px !important;
+    max-height: none !important;
+
+    box-sizing: border-box !important;
+    padding: 15px 4% !important;
+}
+
+/* Compact heading */
+
+body .hero-heading h1 {
+    font-size: clamp(32px, 3.3vw, 52px) !important;
+    line-height: 1.05 !important;
+    margin: 10px 0 !important;
+}
+
+body .hero-heading p {
+    font-size: 16px !important;
+    margin: 6px 0 !important;
+}
+
+/* Compact booking card */
+
+body .booking-glass-card {
+    max-width: 520px !important;
+    padding: 15px !important;
+    margin-top: 12px !important;
+}
+
+/* Reduce tabs size */
+
+body .booking-tabs {
+    margin-bottom: 10px !important;
+    padding: 4px !important;
+}
+
+body .booking-tab {
+    padding: 8px !important;
+}
+
+/* Reduce field spacing */
+
+body .booking-location-row,
+body .booking-details-row,
+body .booking-extra-row {
+    gap: 8px !important;
+    margin-bottom: 8px !important;
+}
+
+body .booking-glass-card .input-line {
+    min-height: 38px !important;
+    height: 38px !important;
+}
+
+body .booking-glass-card label {
+    font-size: 12px;
+}
+
+body .booking-submit {
+    min-height: 40px !important;
+    margin-top: 5px !important;
+}
+
+/* Remove duplicate graphics */
+
+body .travel-art,
+body .hero-decoration,
+body .hero-trust-bar {
+    display: none !important;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    body .travel-hero {
+        height: auto !important;
+        min-height: 100vh !important;
+        background-size: cover !important;
+    }
+}
+/* FULL IMAGE - NO ZOOM */
+
+body .travel-hero {
+    background-image: url("../assets/images/background.png") !important;
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+
+    height: calc(100vh - 85px) !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    padding: 12px 4% !important;
+    box-sizing: border-box !important;
+}
+
+/* Reduce heading size */
+
+body .hero-heading h1 {
+    font-size: clamp(30px, 3vw, 46px) !important;
+    line-height: 1.05 !important;
+    margin: 8px 0 !important;
+}
+
+body .hero-heading p {
+    font-size: 15px !important;
+    margin: 5px 0 !important;
+}
+
+/* Compact booking form */
+
+body .booking-glass-card {
+    width: 100% !important;
+    max-width: 480px !important;
+    padding: 12px !important;
+    margin-top: 10px !important;
+}
+
+body .booking-tabs {
+    margin-bottom: 8px !important;
+    padding: 3px !important;
+}
+
+body .booking-tab {
+    padding: 7px !important;
+}
+
+body .booking-location-row,
+body .booking-details-row,
+body .booking-extra-row {
+    margin-bottom: 6px !important;
+    gap: 8px !important;
+}
+
+body .booking-glass-card .input-line {
+    height: 36px !important;
+    min-height: 36px !important;
+}
+
+body .booking-submit {
+    min-height: 38px !important;
+    margin-top: 5px !important;
+}
+
+/* Remove duplicate graphics */
+
+body .travel-art,
+body .hero-decoration,
+body .hero-trust-bar {
+    display: none !important;
+}
+/* =====================================
+   TRIPORA - PREMIUM HOME UI
+===================================== */
+
+body {
+    font-family: "Manrope", sans-serif;
+    color: #23364c;
+}
+
+/* PREMIUM NAVBAR */
+
+body .navbar {
+    background: rgba(255, 246, 237, 0.96) !important;
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(220, 110, 85, 0.2);
+    box-shadow: 0 5px 20px rgba(68, 35, 25, 0.08);
+    position: relative;
+    z-index: 100;
+}
+
+body .logo {
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+body .nav-links a {
+    transition: all 0.25s ease;
+}
+
+body .nav-links a:hover {
+    color: #d55342;
+    transform: translateY(-2px);
+}
+
+body .nav-button,
+body .logout-button {
+    border-radius: 14px !important;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+body .nav-button:hover,
+body .logout-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(35, 54, 76, 0.2);
+}
+
+/* BACKGROUND - FULL IMAGE */
+
+body .travel-hero {
+    background: url("../assets/images/background.png")
+        center center / 100% 100% no-repeat !important;
+
+    height: calc(100svh - 80px) !important;
+    min-height: 580px !important;
+
+    padding: 16px 4% !important;
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* PREMIUM HEADING */
+
+body .hero-kicker {
+    display: inline-block;
+    padding: 7px 15px !important;
+    background: rgba(255, 249, 240, 0.8);
+    border: 1px solid rgba(210, 85, 65, 0.25);
+    border-radius: 30px;
+    color: #a83e30;
+    font-size: 11px !important;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+body .hero-heading h1 {
+    font-size: clamp(34px, 3.5vw, 54px) !important;
+    line-height: 1.05 !important;
+    font-weight: 800;
+    letter-spacing: -2px;
+    color: #23364c;
+    margin: 10px 0 !important;
+    text-shadow: 0 2px 10px rgba(255, 240, 225, 0.4);
+}
+
+body .hero-heading h1 span {
+    color: #cf4d3b;
+}
+
+body .hero-heading p {
+    font-size: 15px !important;
+    line-height: 1.5;
+    margin: 5px 0 !important;
+}
+
+/* GLASS BOOKING CARD */
+
+body .booking-glass-card {
+    width: 100% !important;
+    max-width: 470px !important;
+    padding: 16px !important;
+    margin-top: 12px !important;
+
+    background: rgba(255, 249, 242, 0.91) !important;
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 24px !important;
+
+    box-shadow:
+        0 18px 40px rgba(95, 43, 28, 0.18),
+        inset 0 1px 0 white;
+
+    box-sizing: border-box;
+}
+
+/* BUS AND TRAIN SELECTOR */
+
+body .booking-tabs {
+    background: #f1dfd3 !important;
+    padding: 5px !important;
+    border-radius: 16px !important;
+    margin-bottom: 10px !important;
+}
+
+body .booking-tab {
+    border-radius: 12px !important;
+    padding: 9px !important;
+    font-weight: 800;
+    transition: all 0.25s ease;
+}
+
+body .booking-tab.active,
+body .booking-tab:has(input:checked) {
+    background: linear-gradient(
+        135deg, #f49a7d, #d65340
+    ) !important;
+
+    color: white !important;
+
+    box-shadow: 0 5px 12px rgba(210, 80, 60, 0.3);
+}
+
+body .booking-tab:hover {
+    transform: translateY(-2px);
+}
+
+/* INPUT FIELDS */
+
+body .booking-glass-card .input-line {
+    background: #fffdf9 !important;
+    border: 1px solid #e1d1c5 !important;
+    border-radius: 12px !important;
+    min-height: 38px !important;
+    height: 38px !important;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+body .booking-glass-card .input-line:focus-within {
+    border-color: #e77860 !important;
+    box-shadow: 0 0 0 3px rgba(231, 120, 96, 0.18);
+}
+
+body .booking-glass-card label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+}
+
+body .booking-location-row,
+body .booking-details-row,
+body .booking-extra-row {
+    gap: 8px !important;
+    margin-bottom: 8px !important;
+}
+
+/* SWAP BUTTON */
+
+body .booking-swap {
+    background: #23364c !important;
+    color: white !important;
+    border-radius: 50% !important;
+    transition: transform 0.3s ease;
+}
+
+body .booking-swap:hover {
+    transform: rotate(180deg);
+}
+
+/* PREMIUM SEARCH BUTTON */
+
+body .booking-submit {
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        110deg, #f49b80, #e56c53, #cb4535
+    ) !important;
+
+    color: white !important;
+    border: none !important;
+    border-radius: 14px !important;
+
+    min-height: 44px !important;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+
+    box-shadow: 0 7px 16px rgba(207, 75, 54, 0.28);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+body .booking-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(207, 75, 54, 0.4);
+}
+
+body .booking-submit::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 55%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg, transparent, rgba(255,255,255,0.35),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    animation: buttonShine 4s infinite;
+    pointer-events: none;
+}
+
+@keyframes buttonShine {
+    0%, 65% { left: -100%; }
+    100% { left: 150%; }
+}
+
+/* REMOVE DUPLICATE ART */
+
+body .travel-art,
+body .hero-decoration,
+body .hero-trust-bar {
+    display: none !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    body .travel-hero {
+        height: auto !important;
+        min-height: 100svh !important;
+        background-size: cover !important;
+        padding: 18px !important;
+    }
+
+    body .booking-glass-card {
+        max-width: 100% !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body .booking-submit::after {
+        animation: none;
+    }
+}
+/* =====================================
+   TRIPORA LIVE INTERACTIVE PANEL
+===================================== */
+
+#triporaLivePanel {
+    position: absolute;
+    right: 4%;
+    bottom: 22px;
+    width: 350px;
+    padding: 14px 18px;
+
+    background: rgba(35, 54, 76, 0.88);
+    backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 20px;
+
+    color: white;
+    z-index: 5;
+
+    box-shadow: 0 10px 25px rgba(35,54,76,0.22);
+    box-sizing: border-box;
+}
+
+.live-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.live-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #a6efc3;
+    letter-spacing: 1px;
+}
+
+.live-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #65e6a0;
+    animation: livePulse 1.5s infinite;
+}
+
+@keyframes livePulse {
+    50% {
+        box-shadow: 0 0 12px #65e6a0;
+        opacity: 0.5;
+    }
+}
+
+.quick-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.quick-routes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.quick-routes button {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.quick-routes button:hover,
+.quick-routes button.selected {
+    background: #e66b54;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.travel-tip {
+    font-size: 11px;
+    color: #ffdbca;
+    margin-top: 10px;
+}
+
+@media (max-width: 1100px) {
+    #triporaLivePanel {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        width: 100%;
+        max-width: 470px;
+        margin: 15px 0;
+    }
+
+    body .travel-hero {
+        height: auto !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .live-dot {
+        animation: none;
+    }
+}
+/* Interactive quick routes */
+.quick-picks {
+    margin: 8px 0 12px;
+}
+
+.quick-label {
+    display: block;
+    color: #805143;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.quick-chips button {
+    padding: 6px 9px;
+    border: 1px solid #e5b9a7;
+    border-radius: 20px;
+    background: #fff3e9;
+    color: #70483d;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.quick-chips button:hover,
+.quick-chips button.chosen {
+    background: #d75c47;
+    color: white;
+    border-color: #d75c47;
+    transform: translateY(-2px);
+}
+
+body #triporaLivePanel {
+    display: none !important;
+}
+
+body .booking-tab {
+    transition: background 0.25s, transform 0.25s;
+}
+
+body .booking-tab:hover {
+    transform: scale(1.02);
+}
+
+body .booking-submit {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+body .booking-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px #cf654a66;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .quick-chips button,
+    body .booking-tab,
+    body .booking-submit {
+        transition: none;
+    }
+}

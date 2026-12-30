@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Tripora | Search Results</title>
+
+    <!-- FAVICON -->
+    <link rel="icon" href="../assets/images/tripora-icon.png">
+    <!-- CSS FILES -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/background-theme.css">
+
+    <style>
+
+        /* ==============================
+           BUS BACKGROUND
+        ============================== */
+
+        body.results-body.bus-results {
+            background: url("../assets/images/bus-bg.png")
+                        center center / cover no-repeat fixed !important;
+
+            min-height: 100vh;
+        }
+
+        /* ==============================
+           TRAIN BACKGROUND
+        ============================== */
+
+        body.results-body.train-results {
+            background: url("../assets/images/train-background.png")
+                        center center / cover no-repeat fixed !important;
+
+            min-height: 100vh;
+        }
+
+        /* ==============================
+           TRANSPARENT SECTIONS
+        ============================== */
+
+        body.results-body .results-page,
+        body.results-body .smart-match-section,
+        body.results-body .journey-timeline-section,
+        body.results-body .results-list-section {
+            background: transparent !important;
+        }
+
+        /* ==============================
+           ROUTE HEADER BOX
+        ============================== */
+
+        body.results-body .results-heading {
+            background: #ffffff !important;
+            color: #202124 !important;
+            border: 1px solid #dddddd;
+            border-radius: 22px;
+            padding: 25px;
+            backdrop-filter: none !important;
+        }
+
+        body.results-body .results-heading h1,
+        body.results-body .results-heading p,
+        body.results-body .results-heading span {
+            color: #202124 !important;
+            opacity: 1 !important;
+            text-shadow: none !important;
+        }
+
+        /* ==============================
+           SECTION HEADINGS
+        ============================== */
+
+        body.results-body .section-heading h2,
+        body.results-body .section-heading p,
+        body.results-body .section-heading .section-eyebrow,
+        body.results-body .results-toolbar h2,
+        body.results-body .results-toolbar p,
+        body.results-body .results-toolbar .section-eyebrow {
+            color: #ffffff !important;
+
+            text-shadow: 1px 2px 5px
+                         rgba(0, 0, 0, 0.7);
+        }
+
+        /* ==============================
+           FILTER CONTROLS
+        ============================== */
+
+        .results-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-control {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .filter-control label {
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+
+            text-shadow: 1px 2px 4px
+                         rgba(0, 0, 0, 0.7);
+        }
+
+        .filter-control select {
+            min-width: 160px;
+            padding: 12px 15px;
+            background: #ffffff;
+            color: #202124;
+            border: 1px solid #dddddd;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .filter-control select:focus {
+            border-color: #d9534f;
+
+            box-shadow: 0 0 0 3px
+                        rgba(217, 83, 79, 0.2);
+        }
+
+        .filter-control select option {
+            background: #ffffff;
+            color: #202124;
+        }
+
+        /* ==============================
+           HIDDEN ELEMENTS
+        ============================== */
+
+        .hidden {
+            display: none !important;
+        }
+
+    </style>
+
+</head>
+
+<body class="results-body">
+
+    <!-- ==============================
+         BUS / TRAIN BACKGROUND
+    ============================== -->
+
+    <script>
+
+        (function () {
+
+            let searchData = {};
+
+            try {
+
+                searchData = JSON.parse(
+                    sessionStorage.getItem("tripSearch") || "{}"
+                ) || {};
+
+            } catch (error) {
+
+                console.error("Invalid search data:", error);
+
+            }
+
+            const travelType = String(
+                searchData.travelType || "bus"
+            ).trim().toLowerCase();
+
+            if (travelType === "train") {
+
+                document.body.classList.add("train-results");
+
+            } else {
+
+                document.body.classList.add("bus-results");
+
+            }
+
+        })();
+
+    </script>
+
+    <!-- ==============================
+         NAVBAR
+    ============================== -->
+
+    <header class="navbar">
+
+        <a href="../index.html" class="logo">
+            🚉 Tripora
+        </a>
+
+        <nav class="nav-links">
+
+            <a href="../index.html">Home</a>
+
+            <a href="../bus.html">Bus</a>
+
+            <a href="../train.html">Train</a>
+
+            <a href="bookings.html">My Bookings</a>
+
+        </nav>
+
+        <a href="../index.html"
+           id="newSearchButton"
+           class="nav-button">
+
+            New Search
+
+        </a>
+
+    </header>
+
+    <!-- ==============================
+         MAIN RESULTS PAGE
+    ============================== -->
+
+    <main class="results-page">
+
+        <!-- ROUTE HEADER -->
+
+        <section class="results-heading">
+
+            <span class="section-eyebrow"
+                  id="travelTypeLabel">
+
+                YOUR JOURNEY
+
+            </span>
+
+            <h1 id="routeTitle">
+                From → To
+            </h1>
+
+            <p id="searchSummary">
+                Travel details will appear here.
+            </p>
+
+        </section>
+
+        <!-- ==============================
+             SMART JOURNEY MATCH
+        ============================== -->
+
+        <section class="smart-match-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-eyebrow">
+                        TRAVEL SMARTER
+                    </span>
+
+                    <h2>Smart Journey Match</h2>
+
+                    <p>
+                        Find the journey that matches
+                        your travel needs.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="smart-match-grid">
+
+                <!-- CHEAPEST -->
+
+                <article class="match-card cheapest-card">
+
+                    <div class="match-icon">₹</div>
+
+                    <span class="match-label">
+                        CHEAPEST
+                    </span>
+
+                    <h3 id="cheapestPrice">--</h3>
+
+                    <p id="cheapestService">
+                        Finding lowest fare...
+                    </p>
+
+                    <button type="button"
+                            class="match-button"
+                            id="cheapestButton">
+
+                        View Journey
+
+                    </button>
+
+                </article>
+
+                <!-- FASTEST -->
+
+                <article class="match-card fastest-card">
+
+                    <div class="match-icon">⚡</div>
+
+                    <span class="match-label">
+                        FASTEST
+                    </span>
+
+                    <h3 id="fastestDuration">--</h3>
+
+                    <p id="fastestService">
+                        Finding fastest journey...
+                    </p>
+
+                    <button type="button"
+                            class="match-button"
+                            id="fastestButton">
+
+                        View Journey
+
+                    </button>
+
+                </article>
+
+                <!-- BEST VALUE -->
+
+                <article class="match-card best-value-card">
+
+                    <div class="match-icon">✦</div>
+
+                    <span class="match-label">
+                        BEST VALUE
+                    </span>
+
+                    <h3 id="bestValuePrice">--</h3>
+
+                    <p id="bestValueService">
+                        Finding best value...
+                    </p>
+
+                    <button type="button"
+                            class="match-button"
+                            id="bestValueButton">
+
+                        View Journey
+
+                    </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- ==============================
+             JOURNEY TIMELINE
+        ============================== -->
+
+        <section class="journey-timeline-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-eyebrow">
+                        YOUR TRAVEL PLAN
+                    </span>
+
+                    <h2>Journey Timeline</h2>
+
+                    <p>
+                        Select a service to preview its journey.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="timeline-card" id="timelineCard">
+
+                <!-- PLACEHOLDER -->
+
+                <div class="timeline-placeholder"
+                     id="timelinePlaceholder">
+
+                    <div class="timeline-placeholder-icon">
+                        🧭
+                    </div>
+
+                    <h3>Your journey starts here</h3>
+
+                    <p>
+                        Select a service below to see its departure,
+                        travel duration and arrival details.
+                    </p>
+
+                </div>
+
+                <!-- TIMELINE CONTENT -->
+
+                <div class="timeline-content hidden"
+                     id="timelineContent">
+
+                    <div class="timeline-service-heading">
+
+                        <div>
+
+                            <span class="section-eyebrow">
+                                SELECTED JOURNEY
+                            </span>
+
+                            <h3 id="timelineServiceName">
+                                Service Name
+                            </h3>
+
+                        </div>
+
+                        <span id="timelineServiceType"
+                              class="timeline-type">
+
+                            BUS
+
+                        </span>
+
+                    </div>
+
+                    <div class="timeline-route">
+
+                        <!-- DEPARTURE -->
+
+                        <div class="timeline-stop">
+
+                            <span class="timeline-dot departure-dot">
+                            </span>
+
+                            <div>
+
+                                <span class="timeline-time"
+                                      id="timelineDeparture">
+
+                                    --:--
+
+                                </span>
+
+                                <h4 id="timelineFrom">
+                                    Departure
+                                </h4>
+
+                                <p>Starting point</p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- DURATION -->
+
+                        <div class="timeline-middle">
+
+                            <div class="timeline-line"></div>
+
+                            <span id="timelineDuration">
+                                -- hours
+                            </span>
+
+                        </div>
+
+                        <!-- ARRIVAL -->
+
+                        <div class="timeline-stop">
+
+                            <span class="timeline-dot arrival-dot">
+                            </span>
+
+                            <div>
+
+                                <span class="timeline-time"
+                                      id="timelineArrival">
+
+                                    --:--
+
+                                </span>
+
+                                <h4 id="timelineTo">
+                                    Arrival
+                                </h4>
+
+                                <p>Destination</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="timeline-footer">
+
+                        <span id="timelineSeats">
+                            Seats available
+                        </span>
+
+                        <strong id="timelinePrice">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==============================
+             AVAILABLE SERVICES
+        ============================== -->
+
+        <section class="results-list-section">
+
+            <div class="results-toolbar">
+
+                <div>
+
+                    <span class="section-eyebrow">
+                        EXPLORE OPTIONS
+                    </span>
+
+                    <h2 id="servicesHeading">
+                        Available Services
+                    </h2>
+
+                    <p id="resultCount">
+                        0 Services
+                    </p>
+
+                </div>
+
+                <!-- FILTER CONTROLS -->
+
+                <div class="results-controls">
+
+                    <!-- SORT BY -->
+
+                    <div class="filter-control">
+
+                        <label for="sortBy">
+                            Sort by
+                        </label>
+
+                        <select id="sortBy">
+
+                            <option value="price">
+                                Lowest Price
+                            </option>
+
+                            <option value="departure">
+                                Departure Time
+                            </option>
+
+                            <option value="duration">
+                                Shortest Duration
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- AVAILABILITY -->
+
+                    <div class="filter-control">
+
+                        <label for="availabilityFilter">
+                            Availability
+                        </label>
+
+                        <select id="availabilityFilter">
+
+                            <option value="all">
+                                All Services
+                            </option>
+
+                            <option value="available">
+                                Available Only
+                            </option>
+
+                            <option value="soldout">
+                                Sold Out
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- SERVICE CARDS -->
+
+            <div id="serviceList" class="service-list">
+
+                <!-- Services loaded by results.js -->
+
+            </div>
+
+            <!-- NO RESULTS -->
+
+            <div id="noResults"
+                 class="no-results hidden">
+
+                <div class="no-results-icon">
+                    🔎
+                </div>
+
+                <h3>No services found</h3>
+
+                <p>
+                    Try changing your filters or search
+                    for another route.
+                </p>
+
+                <a href="../index.html"
+                   id="searchAgainButton"
+                   class="nav-button">
+
+                    Search Again
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==============================
+         FOOTER
+    ============================== -->
+
+    <footer class="footer">
+
+        <a href="../index.html" class="logo">
+            🚉 Tripora
+        </a>
+
+        <p>
+            Your journey, made simpler.
+        </p>
+
+        <p>
+            © 2026 Tripora. Demo booking platform.
+        </p>
+
+    </footer>
+
+    <!-- ==============================
+         RESULTS JAVASCRIPT
+    ============================== -->
+
+    <script src="../js/results.js"></script>
+
+</body>
+</html>

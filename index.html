@@ -1,0 +1,1015 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tripora | Bus & Train Booking</title>
+
+    <link rel="icon" type="image/png" href="tripora-icon.png">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS FILES -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/station-autocomplete.css">
+    <link rel="stylesheet" href="css/tripora-reference.css">
+    <link rel="stylesheet" href="css/tripora-features.css">
+    <link rel="stylesheet" href="css/scroll-reveal.css">
+    <link rel="stylesheet" href="css/interactive.css">
+    <link rel="stylesheet" href="css/account-panel.css">
+    <link rel="stylesheet" href="css/offers.css">
+    <link rel="stylesheet" href="css/about-tripora.css">
+
+    <style>
+
+        /* =====================================
+           HERO SECTION
+        ===================================== */
+
+        .tripora-home .travel-hero {
+            position: relative !important;
+            display: block !important;
+            height: auto !important;
+            min-height: 500px !important;
+            padding: 25px 7% !important;
+            background-image: url("./assets/images/background.png") !important;
+            background-size: cover !important;
+            background-position: center center !important;
+            background-repeat: no-repeat !important;
+            box-sizing: border-box !important;
+            overflow: visible !important;
+        }
+
+        .tripora-home .travel-hero-content {
+            position: relative !important;
+            display: block !important;
+            width: 40% !important;
+            max-width: 570px !important;
+            height: auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            z-index: 5 !important;
+        }
+
+        .tripora-home .hero-heading {
+            position: relative !important;
+            text-align: left !important;
+            margin: 0 0 10px !important;
+            padding: 0 !important;
+        }
+
+        .tripora-home .hero-heading h1 {
+            font-size: clamp(38px, 4vw, 60px) !important;
+            line-height: 1.05 !important;
+            margin: 8px 0 !important;
+        }
+
+        .tripora-home .hero-kicker {
+            margin: 0 0 8px !important;
+        }
+
+        .tripora-home .hero-description {
+            margin: 8px 0 !important;
+            line-height: 1.4 !important;
+        }
+
+        /* =====================================
+           BOOKING CARD
+        ===================================== */
+
+        .tripora-home .booking-glass-card {
+            position: relative !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            padding: 14px !important;
+            margin: 12px 0 0 !important;
+            border-radius: 16px !important;
+            box-sizing: border-box !important;
+            background: rgba(255, 250, 245, 0.96) !important;
+            box-shadow: 0 10px 30px rgba(83, 45, 30, 0.15) !important;
+        }
+
+        .tripora-home .booking-tabs {
+            display: flex !important;
+            padding: 5px !important;
+            margin: 0 0 8px !important;
+            min-height: 0 !important;
+            height: auto !important;
+            border-radius: 12px !important;
+        }
+
+        .tripora-home .booking-tab {
+            flex: 1 !important;
+            padding: 8px 12px !important;
+            min-height: 36px !important;
+            height: auto !important;
+            font-size: 14px !important;
+            border-radius: 9px !important;
+        }
+
+        .tripora-home .booking-location-row,
+        .tripora-home .booking-details-row,
+        .tripora-home .booking-extra-row {
+            margin-top: 0 !important;
+            margin-bottom: 7px !important;
+            gap: 8px !important;
+        }
+
+        .tripora-home .booking-input {
+            min-width: 0 !important;
+            margin: 0 !important;
+        }
+
+        .tripora-home .booking-input label {
+            display: block !important;
+            margin: 0 0 3px !important;
+            font-size: 11px !important;
+            line-height: 1.2 !important;
+        }
+
+        .tripora-home .input-line {
+            display: flex !important;
+            align-items: center !important;
+            min-height: 38px !important;
+            height: 38px !important;
+            padding: 0 10px !important;
+            border-radius: 9px !important;
+            box-sizing: border-box !important;
+            background: #ffffff !important;
+            color: #202124 !important;
+        }
+
+        .tripora-home .input-line input,
+        .tripora-home .input-line select {
+            width: 100% !important;
+            min-width: 0 !important;
+            height: 36px !important;
+            min-height: 0 !important;
+            padding: 0 !important;
+            font-size: 13px !important;
+            color: #202124 !important;
+            box-sizing: border-box !important;
+        }
+
+        .tripora-home .booking-swap {
+            width: 34px !important;
+            height: 34px !important;
+            min-width: 34px !important;
+            min-height: 34px !important;
+            padding: 0 !important;
+        }
+
+        .tripora-home .booking-submit {
+            width: 100% !important;
+            min-height: 42px !important;
+            height: auto !important;
+            padding: 9px 12px !important;
+            margin: 5px 0 0 !important;
+            font-size: 14px !important;
+            border-radius: 10px !important;
+        }
+
+        .tripora-home .message:empty {
+            display: none !important;
+        }
+
+        .tripora-home .travel-art,
+        .tripora-home .hero-trust-bar {
+            display: none !important;
+        }
+
+        /* =====================================
+           OFFERS SECTION
+        ===================================== */
+
+        .tripora-home .offers-section {
+            width: 90%;
+            max-width: 1220px;
+            margin: 0 auto 35px;
+        }
+
+        .tripora-home .offers-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .tripora-home .offers-header h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 22px;
+            color: #202a38;
+            font-weight: 800;
+        }
+
+        .tripora-home .view-all-offers {
+            color: #c64e49;
+            font-size: 12px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .tripora-home .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .tripora-home .offer-card {
+            min-height: 125px;
+            padding: 17px;
+            border-radius: 11px;
+        }
+
+        /* =====================================
+           FEATURES STRIP
+        ===================================== */
+
+        .tripora-home .features-section {
+            width: 90%;
+            max-width: 1220px;
+            margin: 0 auto 28px;
+            padding: 17px 15px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            border-radius: 12px;
+        }
+
+        .tripora-home .feature-item {
+            padding: 5px 10px;
+            gap: 9px;
+        }
+
+        .tripora-home .feature-icon {
+            font-size: 24px;
+        }
+
+        .tripora-home .feature-item h3 {
+            font-size: 12px;
+        }
+
+        .tripora-home .feature-item p {
+            font-size: 10px;
+        }
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        .tripora-home .footer {
+            padding: 25px 6% 14px;
+        }
+
+        .tripora-home .footer-top {
+            padding-bottom: 17px;
+        }
+
+        .tripora-home .footer-brand p,
+        .tripora-home .footer-links a {
+            font-size: 12px;
+        }
+
+        .tripora-home .disclaimer {
+            margin: 13px 0 8px;
+            font-size: 10px;
+        }
+
+        .tripora-home .copyright {
+            font-size: 10px;
+        }
+
+        /* =====================================
+           TABLET
+        ===================================== */
+
+        @media (max-width: 1024px) {
+            .tripora-home .travel-hero-content {
+                width: 48% !important;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .tripora-home .offers-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .tripora-home .features-section {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* =====================================
+           MOBILE
+        ===================================== */
+
+        @media (max-width: 768px) {
+            .tripora-home .travel-hero {
+                min-height: 0 !important;
+                padding: 20px 15px 25px !important;
+                background-position: 65% center !important;
+            }
+
+            .tripora-home .travel-hero-content {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            .tripora-home .hero-heading h1 {
+                font-size: 38px !important;
+            }
+
+            .tripora-home .booking-glass-card {
+                padding: 12px !important;
+            }
+
+            .tripora-home .offers-section,
+            .tripora-home .features-section {
+                width: 92%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tripora-home .hero-heading h1 {
+                font-size: 34px !important;
+            }
+
+            .tripora-home .offers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tripora-home .offer-card {
+                min-height: 110px;
+            }
+
+            .tripora-home .features-section {
+                grid-template-columns: 1fr;
+            }
+
+            .tripora-home .feature-item {
+                border-right: none;
+                border-bottom: 1px solid #e5b5b2;
+                padding: 10px 5px;
+            }
+
+            .tripora-home .feature-item:last-child {
+                border-bottom: none;
+            }
+        }
+
+    </style>
+</head>
+
+<body class="tripora-home">
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">🚉</span>
+            Tripora
+        </a>
+
+        <div class="tripora-nav-actions">
+            <a href="pages/bookings.html" id="bookingsOpen">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/>
+                </svg>
+                Bookings
+            </a>
+
+            <a href="pages/help.html" id="helpOpen">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1.2.8-1.5 1.3-1.5 2.5M12 17h.01"/>
+                </svg>
+                Help
+            </a>
+
+            <button type="button" id="accountOpen"
+                    aria-controls="accountPanel" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <circle cx="12" cy="9" r="3"/>
+                    <path d="M5.5 18c1-3 3.5-4.5 6.5-4.5s5.5 1.5 6.5 4.5"/>
+                </svg>
+                Account
+            </button>
+        </div>
+    </header>
+
+    <!-- ACCOUNT PANEL -->
+    <div id="accountOverlay" hidden></div>
+
+    <aside id="accountPanel" role="dialog" aria-modal="true"
+           aria-labelledby="accountTitle" hidden>
+
+        <div class="account-header">
+            <h2 id="accountTitle">Account</h2>
+
+            <button type="button" id="accountClose"
+                    aria-label="Close account panel">✕</button>
+        </div>
+
+        <div class="account-content">
+            <div id="guestAccount">
+                <h2 class="account-login-title">
+                    Log in to manage your bookings
+                </h2>
+
+                <a href="login.html" class="account-login">Log in</a>
+
+                <p class="account-signup">
+    Don't have an account?
+    <a href="pages/register.html">Sign up</a>
+</p>
+            </div>
+
+            <div id="memberAccount" hidden></div>
+        </div>
+    </aside>
+
+    <!-- HERO SECTION -->
+    <section class="travel-hero">
+
+        <div class="travel-hero-content">
+
+            <div class="hero-heading">
+                <p class="hero-kicker">
+                    BOOK · TRAVEL · EXPLORE
+                </p>
+
+                <h1>Your Journey Starts Here</h1>
+
+                <p class="hero-description">
+                    Discover the best routes, compare fares and travel with ease.
+                </p>
+            </div>
+
+            <!-- BOOKING FORM -->
+            <div class="booking-glass-card">
+
+                <form id="searchForm">
+
+                    <div class="booking-tabs">
+
+                        <label class="booking-tab active">
+                            <input type="radio" name="travelType"
+                                   value="bus" checked>
+                            <span>🚌</span>
+                            <span>Bus</span>
+                        </label>
+
+                        <label class="booking-tab">
+                            <input type="radio" name="travelType"
+                                   value="train">
+                            <span>🚆</span>
+                            <span>Train</span>
+                        </label>
+
+                    </div>
+
+                    <!-- FROM / TO -->
+                    <div class="booking-location-row">
+
+                        <div class="booking-input station-group">
+                            <label for="from">FROM</label>
+
+                            <div class="input-line">
+                                <span>📍</span>
+                                <input type="text" id="from"
+                                       placeholder="Leaving from"
+                                       autocomplete="off"
+                                       aria-autocomplete="list"
+                                       aria-controls="fromSuggestions"
+                                       aria-expanded="false" required>
+                            </div>
+
+                            <div class="station-suggestions"
+                                 id="fromSuggestions" role="listbox"></div>
+                        </div>
+
+                        <button type="button" id="swapButton"
+                                class="booking-swap"
+                                aria-label="Swap locations">⇄</button>
+
+                        <div class="booking-input station-group">
+                            <label for="to">TO</label>
+
+                            <div class="input-line">
+                                <span>📍</span>
+                                <input type="text" id="to"
+                                       placeholder="Going to"
+                                       autocomplete="off"
+                                       aria-autocomplete="list"
+                                       aria-controls="toSuggestions"
+                                       aria-expanded="false" required>
+                            </div>
+
+                            <div class="station-suggestions"
+                                 id="toSuggestions" role="listbox"></div>
+                        </div>
+
+                    </div>
+
+                    <!-- DATE / PASSENGERS -->
+                    <div class="booking-details-row">
+
+                        <div class="booking-input">
+                            <label for="travelDate">TRAVEL DATE</label>
+
+                            <div class="input-line">
+                                <span>📅</span>
+                                <input type="date" id="travelDate" required>
+                            </div>
+                        </div>
+
+                        <div class="booking-input">
+                            <label for="passengers">PASSENGERS</label>
+
+                            <div class="input-line">
+                                <span>👥</span>
+
+                                <select id="passengers">
+                                    <option value="1">1 Passenger</option>
+                                    <option value="2">2 Passengers</option>
+                                    <option value="3">3 Passengers</option>
+                                    <option value="4">4 Passengers</option>
+                                    <option value="5">5 Passengers</option>
+                                    <option value="6">6 Passengers</option>
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- CLASS / BUS TYPE -->
+                    <div class="booking-extra-row">
+
+                        <div class="booking-input" id="classGroup">
+                            <label for="travelClass">TRAIN CLASS</label>
+
+                            <div class="input-line">
+                                <span>🚆</span>
+
+                                <select id="travelClass">
+                                    <option value="SL">Sleeper (SL)</option>
+                                    <option value="2S">Second Sitting (2S)</option>
+                                    <option value="3A">AC 3 Tier (3A)</option>
+                                    <option value="2A">AC 2 Tier (2A)</option>
+                                    <option value="1A">First AC (1A)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="booking-input hidden" id="busTypeGroup">
+                            <label for="busType">BUS TYPE</label>
+
+                            <div class="input-line">
+                                <span>🚌</span>
+
+                                <select id="busType">
+                                    <option value="all">All Bus Types</option>
+                                    <option value="ac">AC Bus</option>
+                                    <option value="non-ac">Non AC Bus</option>
+                                    <option value="sleeper">Sleeper</option>
+                                    <option value="seater">Seater</option>
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="booking-submit">
+                        <span>⌕</span>
+                        <span>Search Buses & Trains</span>
+                        <span>→</span>
+                    </button>
+
+                    <p id="searchMessage" class="message"
+                       aria-live="polite"></p>
+
+                </form>
+            </div>
+        </div>
+
+        <div class="travel-art">
+            <div class="art-caption">
+                <span class="caption-dot"></span>
+                <span>Explore India, one journey at a time.</span>
+            </div>
+        </div>
+
+        <div class="hero-trust-bar">
+            <div><span class="trust-icon">⚡</span><span>Fast Booking</span></div>
+            <div><span class="trust-icon">🛡️</span><span>Secure Payments</span></div>
+            <div><span class="trust-icon">🎧</span><span>Travel Support</span></div>
+            <div><span class="trust-icon">⭐</span><span>Compare Fares</span></div>
+        </div>
+
+    </section>
+
+    <!-- OFFERS -->
+    <section class="offers-section" id="offers">
+
+        <div class="offers-header">
+            <h2>Offers for You</h2>
+
+            <a href="pages/offers.html" class="view-all-offers">
+                View More →
+            </a>
+        </div>
+
+        <div class="offers-grid" id="offersGrid"></div>
+
+    </section>
+
+    <!-- OFFER MODAL -->
+    <div class="offer-modal" id="offerModal"
+         role="dialog" aria-modal="true"
+         aria-label="Offer details" hidden>
+
+        <div class="modal-content">
+
+            <button type="button" class="close-modal"
+                    id="closeModal" aria-label="Close offer details">
+                ×
+            </button>
+
+            <div id="modalBody"></div>
+
+        </div>
+    </div>
+
+    <!-- ABOUT TRIPORA -->
+    <section class="tp-story" id="aboutTripora">
+
+        <div class="tp-story-container">
+
+            <div class="tp-story-intro">
+
+                <div class="tp-intro-content">
+
+                    <span class="tp-eyebrow">ABOUT TRIPORA</span>
+
+                    <h2>
+                        A Smarter Way to Book
+                        <span>Every Journey</span>
+                    </h2>
+
+                    <p>
+                        Tripora brings bus and train ticket booking
+                        together in one convenient platform. From
+                        discovering available routes to selecting
+                        seats and confirming tickets, every step
+                        is designed to make journey planning easier.
+                    </p>
+
+                    <p>
+                        Compare travel timings, explore fares,
+                        discover exclusive offers and manage your
+                        bookings without switching between
+                        multiple platforms.
+                    </p>
+
+                    <div class="tp-intro-tags">
+                        <span>Bus Booking</span>
+                        <span>Train Booking</span>
+                        <span>Easy Reservation</span>
+                    </div>
+
+                </div>
+
+                <div class="tp-intro-art">
+
+                    <div class="tp-art-circle">
+                        <svg viewBox="0 0 100 100" aria-hidden="true">
+
+                            <rect x="22" y="14" width="56" height="64"
+                                  rx="14" fill="none"
+                                  stroke="currentColor" stroke-width="4"/>
+
+                            <rect x="29" y="27" width="42" height="24"
+                                  rx="5" fill="none"
+                                  stroke="currentColor" stroke-width="4"/>
+
+                            <circle cx="33" cy="65" r="4" fill="currentColor"/>
+                            <circle cx="67" cy="65" r="4" fill="currentColor"/>
+
+                            <path d="M30 78v9M70 78v9"
+                                  stroke="currentColor"
+                                  stroke-width="5"
+                                  stroke-linecap="round"/>
+
+                        </svg>
+                    </div>
+
+                    <div class="tp-art-label">Bus & Train</div>
+
+                </div>
+
+            </div>
+
+            <div class="tp-section-heading">
+                <span class="tp-eyebrow">OUR ADVANTAGES</span>
+                <h2>Why Choose Tripora?</h2>
+                <p>
+                    Everything you need to plan, book
+                    and manage your journey in one place.
+                </p>
+            </div>
+
+            <div class="tp-benefit-grid">
+
+                <article class="tp-benefit">
+                    <div class="tp-benefit-icon">01</div>
+                    <h3>Easy Ticket Booking</h3>
+                    <p>
+                        Search for your preferred route and
+                        complete ticket reservations through
+                        a simple step-by-step booking process.
+                    </p>
+                </article>
+
+                <article class="tp-benefit">
+                    <div class="tp-benefit-icon">02</div>
+                    <h3>Exclusive Offers</h3>
+                    <p>
+                        Discover available promotional coupons
+                        and apply eligible discounts during
+                        the demo payment process.
+                    </p>
+                </article>
+
+                <article class="tp-benefit">
+                    <div class="tp-benefit-icon">03</div>
+                    <h3>Interactive Seat Selection</h3>
+                    <p>
+                        View the seat layout, check available
+                        seats and select your preferred
+                        seating position before booking.
+                    </p>
+                </article>
+
+                <article class="tp-benefit">
+                    <div class="tp-benefit-icon">04</div>
+                    <h3>Compare Travel Services</h3>
+                    <p>
+                        Compare available services, departure
+                        timings, travel categories and ticket
+                        fares before making your selection.
+                    </p>
+                </article>
+
+                <article class="tp-benefit">
+                    <div class="tp-benefit-icon">05</div>
+                    <h3>Flexible Payment Options</h3>
+                    <p>
+                        Explore different demo payment methods
+                        including UPI, cards, net banking
+                        and pay later options.
+                    </p>
+                </article>
+
+                <article class="tp-benefit">
+                    <div class="tp-benefit-icon">06</div>
+                    <h3>Manage Your Bookings</h3>
+                    <p>
+                        Access your saved reservations,
+                        review passenger information and
+                        check booking confirmation details.
+                    </p>
+                </article>
+
+                <article class="tp-benefit">
+                    <div class="tp-benefit-icon">07</div>
+                    <h3>Bus Travel Services</h3>
+                    <p>
+                        Explore sample bus routes, compare
+                        AC, non-AC, sleeper and seater
+                        services for your journey.
+                    </p>
+                </article>
+
+                <article class="tp-benefit">
+                    <div class="tp-benefit-icon">08</div>
+                    <h3>Train Travel Services</h3>
+                    <p>
+                        Discover sample train schedules,
+                        explore travel classes and choose
+                        suitable seats for your reservation.
+                    </p>
+                </article>
+
+            </div>
+
+            <div class="tp-section-heading">
+                <span class="tp-eyebrow">BOOKING GUIDE</span>
+                <h2>How to Book on Tripora?</h2>
+                <p>
+                    Follow these simple steps to complete
+                    your bus or train reservation.
+                </p>
+            </div>
+
+            <div class="tp-guide-grid">
+
+                <div class="tp-guide-step">
+                    <span>01</span>
+                    <div>
+                        <h3>Choose Transport</h3>
+                        <p>
+                            Select Bus or Train according
+                            to your travel preference.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="tp-guide-step">
+                    <span>02</span>
+                    <div>
+                        <h3>Enter Journey Details</h3>
+                        <p>
+                            Enter your departure, destination,
+                            travel date and passenger count.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="tp-guide-step">
+                    <span>03</span>
+                    <div>
+                        <h3>Search Services</h3>
+                        <p>
+                            Compare available services,
+                            timings and ticket fares.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="tp-guide-step">
+                    <span>04</span>
+                    <div>
+                        <h3>Select Seats</h3>
+                        <p>
+                            Choose your preferred seats
+                            from the interactive layout.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="tp-guide-step">
+                    <span>05</span>
+                    <div>
+                        <h3>Passenger Details</h3>
+                        <p>
+                            Enter the required passenger
+                            information for your reservation.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="tp-guide-step">
+                    <span>06</span>
+                    <div>
+                        <h3>Apply Offers & Pay</h3>
+                        <p>
+                            Apply an eligible coupon and
+                            select a demo payment method.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="tp-guide-step">
+                    <span>07</span>
+                    <div>
+                        <h3>Booking Confirmation</h3>
+                        <p>
+                            View your confirmation and
+                            access your saved ticket details.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="tp-deal-banner">
+
+                <div class="tp-deal-content">
+                    <span class="tp-deal-tag">EXCLUSIVE DEALS</span>
+                    <h2>Travel More, Save More</h2>
+
+                    <p>
+                        Explore exciting bus and train offers,
+                        discover available coupons and save
+                        on eligible demo bookings.
+                    </p>
+
+                    <a href="pages/offers.html">
+                        Explore Offers →
+                    </a>
+                </div>
+
+                <div class="tp-deal-decoration">%</div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FEATURES STRIP -->
+    <section class="features-section">
+
+        <div class="feature-item">
+            <span class="feature-icon">🛡️</span>
+            <div>
+                <h3>Booking Details</h3>
+                <p>Manage your saved demo bookings.</p>
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <span class="feature-icon">⚡</span>
+            <div>
+                <h3>Easy Booking</h3>
+                <p>Simple and convenient journey search.</p>
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <span class="feature-icon">🎧</span>
+            <div>
+                <h3>Travel Support</h3>
+                <p>Explore booking help and FAQs.</p>
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <span class="feature-icon">⭐</span>
+            <div>
+                <h3>Better Journeys</h3>
+                <p>Compare services and choose your seats.</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-top">
+
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    🚉 Tripora
+                </a>
+                <p>Travel Smart. Travel Better.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#searchForm">Book Tickets</a>
+                <a href="pages/bookings.html">My Bookings</a>
+                <a href="pages/help.html">Help</a>
+                <a href="pages/help.html">Contact Us</a>
+            </div>
+
+        </div>
+
+        <p class="disclaimer">
+            College project demonstration.
+            Sample schedules and fares only.
+            No real tickets are booked.
+        </p>
+
+        <p class="copyright">
+            © 2026 Tripora. All rights reserved.
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT FILES -->
+    <script src="js/app.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/station-autocomplete.js"></script>
+    <script src="js/logout.js"></script>
+    <script src="js/home-effects.js"></script>
+    <script src="js/interactive.js"></script>
+    <script src="js/tripora-features.js"></script>
+    <script src="js/scroll-reveal.js"></script>
+    <script src="js/account-panel.js"></script>
+    <script src="js/offers.js"></script>
+    <script src="js/travel-features.js"></script>
+<script src="./js/fare.js"></script>
+<script src="../js/results.js"></script>
+</body>
+</html>

@@ -1,0 +1,427 @@
+
+/* =====================================
+   TRIPORA - PEACH 3D DASHBOARD
+===================================== */
+
+:root {
+    --peach: #f4a58b;
+    --coral: #e98268;
+    --cream: #fff4e9;
+    --navy: #23364c;
+    --teal: #4c9997;
+}
+
+body {
+    background: #fff8f2;
+    color: var(--navy);
+}
+
+/* PEACH 3D BACKGROUND */
+
+.tripora-stage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 65px 5%;
+    min-height: 650px;
+    background: linear-gradient(125deg,
+        #fff0e5, #f8c5ae, #f4a58b, #fce4d5);
+}
+
+.tripora-stage::before,
+.tripora-stage::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 48% 52% 65% 35%;
+    filter: blur(1px);
+    pointer-events: none;
+}
+
+.tripora-stage::before {
+    width: 650px;
+    height: 430px;
+    top: -170px;
+    right: -100px;
+    background: linear-gradient(135deg,#fff5e9,#e98e70);
+    transform: rotate(-25deg);
+    animation: peachFold 13s ease-in-out infinite alternate;
+    box-shadow: 25px 35px 70px #bd715544;
+}
+
+.tripora-stage::after {
+    width: 600px;
+    height: 400px;
+    bottom: -220px;
+    left: -100px;
+    background: linear-gradient(145deg,#f6b69c,#fff0df);
+    animation: peachFoldTwo 16s ease-in-out infinite alternate;
+    box-shadow: 20px 20px 70px #b76e4b33;
+}
+
+@keyframes peachFold {
+    from { transform: rotate(-25deg) translate(0,0) scale(1); }
+    to { transform: rotate(-8deg) translate(-35px,35px) scale(1.1); }
+}
+
+@keyframes peachFoldTwo {
+    from { transform: rotate(12deg) translate(0,0); }
+    to { transform: rotate(28deg) translate(40px,-25px); }
+}
+
+/* DECORATIVE 3D FOLDS */
+
+.peach-fold {
+    position: absolute;
+    z-index: -1;
+    width: 300px;
+    height: 500px;
+    top: 80px;
+    right: 8%;
+    border-radius: 50%;
+    border: 35px solid #fff3e580;
+    transform: rotate(40deg);
+    animation: foldFloat 10s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes foldFloat {
+    to { transform: rotate(65deg) translateY(35px); }
+}
+
+/* DASHBOARD LAYOUT */
+
+.tripora-dashboard {
+    max-width: 1350px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 390px 1fr;
+    gap: 28px;
+    align-items: stretch;
+    position: relative;
+    z-index: 1;
+}
+
+.route-panel {
+    background: #fffaf5e8;
+    backdrop-filter: blur(22px);
+    border: 1px solid #ffffffb5;
+    border-radius: 28px;
+    padding: 32px;
+    box-shadow: 0 25px 65px #87513a20;
+}
+
+.route-eyebrow {
+    color: #c46d55;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.route-panel h2 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin: 12px 0;
+    font-family: 'Manrope', sans-serif;
+}
+
+.route-panel > p {
+    color: #81736d;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.route-stop {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: white;
+    border: 1px solid #f0ded4;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 13px;
+}
+
+.route-stop small {
+    display: block;
+    color: #9a8981;
+    font-size: 10px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.route-stop strong {
+    font-size: 16px;
+}
+
+.stop-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #ffebe1;
+    color: #cb765b;
+}
+
+.route-connector {
+    height: 20px;
+    width: 2px;
+    border-left: 2px dashed #dc997f;
+    margin: -13px 0 -13px 33px;
+}
+
+.route-options {
+    display: flex;
+    gap: 10px;
+    margin: 23px 0;
+}
+
+.route-option {
+    flex: 1;
+    border: 1px solid #ead7cd;
+    background: white;
+    border-radius: 13px;
+    padding: 12px 8px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #63534c;
+}
+
+.route-option.active {
+    background: #e9856c;
+    color: white;
+    border-color: #e9856c;
+}
+
+.route-cta {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    padding: 16px;
+    background: linear-gradient(110deg,#df765c,#f1a184);
+    color: white;
+    border-radius: 14px;
+    font-weight: 800;
+    box-shadow: 0 10px 25px #dc85634d;
+    transition: .3s;
+}
+
+.route-cta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px #dc856366;
+}
+
+/* INTERACTIVE MAP PANEL */
+
+.journey-map {
+    position: relative;
+    min-height: 520px;
+    overflow: hidden;
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at 75% 20%,#f9d3bb 0,transparent 30%),
+        linear-gradient(145deg,#f8e5d6,#f5bda8);
+    box-shadow: 0 25px 65px #87513a20;
+    border: 1px solid #ffffffa6;
+}
+
+.map-label {
+    position: absolute;
+    top: 25px;
+    left: 28px;
+    z-index: 3;
+    background: #fffaf0d9;
+    padding: 12px 17px;
+    border-radius: 13px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #795b4c;
+    backdrop-filter: blur(10px);
+}
+
+.map-svg {
+    width: 100%;
+    height: 100%;
+    min-height: 520px;
+}
+
+.map-land {
+    fill: #f7d7c5;
+    stroke: #e8b9a1;
+    stroke-width: 2;
+}
+
+.map-road {
+    fill: none;
+    stroke: #fff8ee;
+    stroke-width: 7;
+    stroke-linecap: round;
+}
+
+.map-route {
+    fill: none;
+    stroke: #d76f58;
+    stroke-width: 4;
+    stroke-dasharray: 10 10;
+    stroke-linecap: round;
+    animation: routeMove 2s linear infinite;
+}
+
+@keyframes routeMove {
+    to { stroke-dashoffset: -40; }
+}
+
+.map-pin {
+    fill: #fffaf3;
+    stroke: #d8795f;
+    stroke-width: 4;
+}
+
+.map-moving-dot {
+    fill: #d76f58;
+    filter: drop-shadow(0 0 7px #d76f58);
+}
+
+.map-city {
+    fill: #60483e;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.map-city-sub {
+    fill: #98796b;
+    font-size: 11px;
+}
+
+.map-info {
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+    background: #fffaf0e8;
+    padding: 18px 22px;
+    border-radius: 17px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 30px #7d51422b;
+}
+
+.map-info small {
+    color: #9b796b;
+}
+
+.map-info strong {
+    display: block;
+    margin-top: 5px;
+    font-size: 20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .tripora-dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .tripora-stage {
+        padding: 35px 18px;
+    }
+
+    .route-panel {
+        padding: 25px;
+    }
+
+    .journey-map,
+    .map-svg {
+        min-height: 390px;
+    }
+}
+
+@media(max-width: 480px) {
+    .route-panel h2 {
+        font-size: 26px;
+    }
+
+    .journey-map,
+    .map-svg {
+        min-height: 330px;
+    }
+
+    .map-info {
+        right: 12px;
+        bottom: 12px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .tripora-stage::before,
+    .tripora-stage::after,
+    .peach-fold,
+    .map-route {
+        animation: none;
+    }
+}
+/* ==================================
+   TRIPORA - CINEMATIC BACKGROUND
+================================== */
+
+.tripora-stage {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+
+    background-image: url("../assets/background.png");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Remove old gradient background */
+
+.tripora-stage::before,
+.tripora-stage::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Remove old peach folded design */
+
+.peach-fold {
+    display: none !important;
+}
+
+/* Dashboard background */
+
+.tripora-dashboard {
+    position: relative;
+    z-index: 2;
+    background: transparent;
+}
+
+/* Map section */
+
+.journey-map {
+    position: relative;
+    background: transparent;
+}
+
+/* Mobile responsive */
+
+@media screen and (max-width: 768px) {
+
+    .tripora-stage {
+        min-height: 100vh;
+        background-position: center;
+        background-size: cover;
+    }
+
+    .tripora-dashboard {
+        width: 100%;
+    }
+
+}

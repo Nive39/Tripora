@@ -1,0 +1,105 @@
+
+/* =====================================
+   TRIPORA AUTOCOMPLETE DESIGN
+===================================== */
+
+.bus-page .station-field,
+.train-page .station-field {
+    position: relative;
+    overflow: visible;
+}
+
+.bus-page .suggestions,
+.train-page .suggestions {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    width: 100%;
+    max-height: 230px;
+
+    background: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    z-index: 9999;
+    display: none;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.13);
+}
+
+.bus-page .suggestions.show,
+.train-page .suggestions.show {
+    display: block;
+}
+
+/* STATION ITEM */
+
+.station-option {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    padding: 13px 15px;
+
+    text-align: left;
+
+    background: #ffffff;
+    border: none;
+    border-bottom: 1px solid #eeeeee;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+/* CITY NAME */
+
+.station-option strong {
+    color: #263448;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* STATION DETAILS */
+
+.station-option small {
+    margin-top: 5px;
+    color: #858585;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* HOVER */
+
+.station-option:hover,
+.station-option.active {
+    background: #fff1eb;
+}
+
+/* NO RESULT */
+
+.no-station {
+    padding: 15px;
+    color: #888888;
+    font-size: 13px;
+}
+
+/* SCROLLBAR */
+
+.bus-page .suggestions::-webkit-scrollbar,
+.train-page .suggestions::-webkit-scrollbar {
+    width: 7px;
+}
+
+.bus-page .suggestions::-webkit-scrollbar-thumb,
+.train-page .suggestions::-webkit-scrollbar-thumb {
+    background: #bcbcbc;
+    border-radius: 10px;
+}
+
+.bus-page .suggestions::-webkit-scrollbar-track,
+.train-page .suggestions::-webkit-scrollbar-track {
+    background: #f5f5f5;
+}

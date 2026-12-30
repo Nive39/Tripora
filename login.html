@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tripora | Login</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Login CSS -->
+    <link rel="stylesheet" href="css/login.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+</head>
+
+<body class="tripora-login">
+
+    <main class="login-screen">
+
+        <!-- Background Overlay -->
+        <div class="login-overlay"></div>
+
+
+        <!-- LEFT SIDE - BRANDING -->
+
+        <section class="login-welcome">
+
+            <a href="login.html" class="login-logo">
+                ✦ TRIPORA<span>.</span>
+            </a>
+
+            <div class="welcome-content">
+
+                <p class="welcome-tag">
+                    TRAVEL
+                </p>
+
+                <h1>
+                    EXPLORE<br>
+                    HORIZONS<span>.</span>
+                </h1>
+
+                <p class="welcome-description">
+                    Where Your Dream Destinations
+                    Become Reality.
+                </p>
+
+                <div class="travel-line">
+
+                    <span class="line"></span>
+
+                    <span class="plane">✈</span>
+
+                </div>
+
+                <p class="welcome-subtext">
+                    Embark on a journey where every corner
+                    of the world is within your reach.
+                </p>
+
+            </div>
+
+            <p class="welcome-footer">
+                © 2026 Tripora. Travel beyond boundaries.
+            </p>
+
+        </section>
+
+
+        <!-- RIGHT SIDE - LOGIN PANEL -->
+
+        <section class="login-panel-wrapper">
+
+            <div class="login-card">
+
+                <!-- LOGIN FORM -->
+
+                <form id="loginForm">
+
+                    <!-- EMAIL -->
+
+                    <div class="login-input-group">
+
+                        <label for="email">
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="login-input-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- REMEMBER ME AND FORGOT PASSWORD -->
+
+                    <div class="login-options">
+
+                        <label class="remember-option">
+
+                            <input
+                                type="checkbox"
+                                id="rememberMe"
+                            >
+
+                            <span>Remember me</span>
+
+                        </label>
+
+                        <a
+                            href="forgot-password.html"
+                            class="forgot-password"
+                        >
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+
+                    <!-- SIGN IN BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="login-button"
+                    >
+
+                        SIGN IN
+
+                        <span>→</span>
+
+                    </button>
+
+
+                    <!-- LOGIN MESSAGE -->
+
+                    <p
+                        id="loginMessage"
+                        class="login-message"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+
+                <!-- OR DIVIDER -->
+
+                <div class="login-divider">
+
+                    <span></span>
+
+                    <p>or</p>
+
+                    <span></span>
+
+                </div>
+
+
+                <!-- GOOGLE DEMO SIGN IN -->
+
+                <button
+                    type="button"
+                    class="google-button"
+                    id="googleSignInBtn"
+                >
+
+                    <span class="google-icon">G</span>
+
+                    <span>Sign in with Google</span>
+
+                </button>
+
+
+                <!-- CREATE ACCOUNT -->
+                <div class="signup-text">
+    <span>Don't have an account?</span>
+    <a href="pages/register.html">Sign Up</a>
+</div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- LOGIN JAVASCRIPT -->
+
+    <script src="js/login.js"></script>
+
+</body>
+
+</html>

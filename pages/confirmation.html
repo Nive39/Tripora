@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tripora | Booking Confirmation</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/background-theme.css">
+
+    <style>
+        /* =====================================
+           PRINT PAGE SETTINGS
+        ===================================== */
+
+        @page {
+            size: A4 portrait;
+            margin: 8mm;
+        }
+
+        /* =====================================
+           CONFIRMATION RECEIPT
+        ===================================== */
+
+        .confirmation-card {
+            max-width: 900px;
+            width: 94%;
+            margin: 35px auto;
+            padding: 35px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            box-sizing: border-box;
+        }
+
+        .confirmation-card * {
+            box-sizing: border-box;
+        }
+
+        .confirmation-card h1 {
+            text-align: center;
+            margin: 15px 0;
+            line-height: 1.4;
+        }
+
+        .confirmation-subtitle {
+            text-align: center;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .booking-status-box,
+        .booking-id-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 16px 20px;
+            margin: 15px 0;
+            background: #f7f8fa;
+            border-radius: 10px;
+            flex-wrap: wrap;
+        }
+
+        .booking-id-box {
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .booking-id-box h2 {
+            margin: 0;
+            letter-spacing: 3px;
+            font-size: 27px;
+            color: #202124;
+        }
+
+        /* =====================================
+           PNR CANVAS BARCODE
+        ===================================== */
+
+        .pnr-barcode-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            padding: 12px;
+            background: #ffffff;
+            border: 1px dashed #d5d5d5;
+            border-radius: 10px;
+        }
+
+        #pnrBarcode {
+            display: block;
+            width: 300px;
+            max-width: 100%;
+            height: 90px;
+            background: #ffffff;
+        }
+
+        .barcode-caption {
+            font-size: 12px;
+            color: #555;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .confirmation-section,
+        .confirmation-payment {
+            margin: 22px 0;
+            padding: 22px;
+            background: #fafafa;
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+        }
+
+        .confirmation-section h2,
+        .confirmation-payment h2 {
+            margin: 0 0 20px;
+            font-size: 19px;
+            line-height: 1.4;
+        }
+
+        .confirmation-details-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .confirmation-details-grid > div {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            min-width: 0;
+        }
+
+        .confirmation-details-grid span,
+        .ticket-passenger-details span {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .confirmation-details-grid strong,
+        .ticket-passenger-details strong {
+            color: #202124;
+            font-size: 15px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .ticket-passenger {
+            padding: 16px;
+            margin: 12px 0;
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+        }
+
+        .ticket-passenger-heading {
+            font-weight: 700;
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .ticket-passenger-details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .ticket-passenger-details p {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .payment-detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9e9e9;
+            line-height: 1.6;
+        }
+
+        .payment-detail-row span {
+            color: #555;
+        }
+
+        .payment-detail-row strong {
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .total-row {
+            border-bottom: none;
+            padding-top: 16px;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .demo-note {
+            text-align: center;
+            line-height: 1.7;
+            color: #777;
+            margin: 20px 0;
+        }
+
+        .confirmation-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .confirmation-actions button,
+        .confirmation-actions a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 44px;
+            padding: 12px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        /* =====================================
+           MOBILE RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 600px) {
+            .confirmation-card {
+                width: 96%;
+                padding: 18px;
+            }
+
+            .confirmation-details-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 15px;
+            }
+
+            .confirmation-section,
+            .confirmation-payment {
+                padding: 15px;
+            }
+
+            .confirmation-actions {
+                flex-direction: column;
+            }
+
+            .confirmation-actions button,
+            .confirmation-actions a {
+                width: 100%;
+            }
+
+            #pnrBarcode {
+                width: 260px;
+            }
+        }
+
+        /* =====================================
+           PRINT ONLY TICKET
+        ===================================== */
+
+        @media print {
+
+            html,
+            body {
+                width: 100%;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: white !important;
+                font-size: 10px !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .navbar,
+            .confirmation-actions,
+            .demo-note {
+                display: none !important;
+            }
+
+            .confirmation-page {
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: white !important;
+            }
+
+            .confirmation-card {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 12px !important;
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+                border-radius: 8px !important;
+                page-break-inside: auto !important;
+                break-inside: auto !important;
+            }
+
+            .confirmation-success-icon {
+                width: 35px !important;
+                height: 35px !important;
+                margin: 0 auto 5px !important;
+            }
+
+            .confirmation-card h1 {
+                font-size: 20px !important;
+                margin: 5px 0 !important;
+            }
+
+            .confirmation-subtitle {
+                font-size: 10px !important;
+                margin: 5px 0 10px !important;
+            }
+
+            .confirmation-section,
+            .confirmation-payment {
+                margin: 8px 0 !important;
+                padding: 8px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .confirmation-section h2,
+            .confirmation-payment h2 {
+                font-size: 13px !important;
+                margin: 0 0 6px !important;
+            }
+
+            .confirmation-details-grid {
+                display: grid !important;
+                grid-template-columns: repeat(4, 1fr) !important;
+                gap: 8px !important;
+            }
+
+            .confirmation-details-grid span,
+            .confirmation-details-grid strong {
+                font-size: 9px !important;
+            }
+
+            .payment-detail-row {
+                padding: 4px 0 !important;
+                font-size: 10px !important;
+            }
+
+            #passengerTicketList {
+                font-size: 9px !important;
+            }
+
+            .booking-id-box {
+                margin: 8px 0 !important;
+                padding: 8px !important;
+            }
+
+            .booking-id-box h2 {
+                font-size: 17px !important;
+            }
+
+            .booking-status-box {
+                padding: 6px !important;
+                margin: 5px 0 !important;
+            }
+
+            .pnr-barcode-container {
+                margin: 5px auto !important;
+                padding: 5px !important;
+                border: 1px dashed #aaa !important;
+                break-inside: avoid !important;
+            }
+
+            #pnrBarcode {
+                width: 260px !important;
+                height: 75px !important;
+                max-width: 100% !important;
+            }
+
+            .barcode-caption {
+                font-size: 9px !important;
+            }
+
+            .confirmation-card * {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="../index.html" class="logo">Tripora</a>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="bookings.html">My Bookings</a>
+        </nav>
+    </header>
+
+    <!-- CONFIRMATION PAGE -->
+    <main class="confirmation-page">
+
+        <section class="confirmation-card">
+
+            <div class="confirmation-success-icon">
+                ✓
+            </div>
+
+            <h1>Booking Confirmed!</h1>
+
+            <p class="confirmation-subtitle">
+                Your journey is booked successfully.
+                Thank you for choosing Tripora!
+            </p>
+
+            <!-- BOOKING STATUS -->
+            <div class="booking-status-box">
+                <span>Booking Status</span>
+                <strong id="bookingStatus">CONFIRMED</strong>
+            </div>
+
+            <!-- PNR NUMBER AND BARCODE -->
+            <div class="booking-id-box">
+
+                <span>PNR Number</span>
+
+                <h2 id="bookingId">0000000000</h2>
+
+                <div class="pnr-barcode-container">
+
+                    <canvas
+                        id="pnrBarcode"
+                        width="600"
+                        height="180"
+                        aria-label="Demo barcode generated from PNR number">
+                    </canvas>
+
+                    <span class="barcode-caption">
+                        PNR: <span id="barcodePnrText">0000000000</span>
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- JOURNEY DETAILS -->
+            <div class="confirmation-section">
+
+                <h2>Journey Details</h2>
+
+                <div class="confirmation-details-grid">
+
+                    <div>
+                        <span>Service Name</span>
+                        <strong id="confirmService">-</strong>
+                    </div>
+
+                    <div>
+                        <span>Travel Type</span>
+                        <strong id="confirmType">-</strong>
+                    </div>
+
+                    <div>
+                        <span>From</span>
+                        <strong id="confirmFrom">-</strong>
+                    </div>
+
+                    <div>
+                        <span>To</span>
+                        <strong id="confirmTo">-</strong>
+                    </div>
+
+                    <div>
+                        <span>Travel Date</span>
+                        <strong id="confirmDate">-</strong>
+                    </div>
+
+                    <div>
+                        <span>Departure</span>
+                        <strong id="confirmDeparture">-</strong>
+                    </div>
+
+                    <div>
+                        <span>Arrival</span>
+                        <strong id="confirmArrival">-</strong>
+                    </div>
+
+                    <div>
+                        <span>Duration</span>
+                        <strong id="confirmDuration">-</strong>
+                    </div>
+
+                    <div>
+                        <span>Board By</span>
+                        <strong id="confirmBoardBy">-</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PASSENGER DETAILS -->
+            <div class="confirmation-section">
+
+                <h2>Passenger Details</h2>
+
+                <div id="passengerTicketList"></div>
+
+            </div>
+
+            <!-- FARE BREAKDOWN -->
+            <div class="confirmation-section">
+
+                <h2>Fare Breakdown</h2>
+
+                <div id="confirmPassengerFareList"></div>
+
+                <div class="payment-detail-row">
+                    <span>Total Age Savings</span>
+
+                    <strong id="confirmAgeDiscount" style="color:#16834a">
+                        ₹0
+                    </strong>
+                </div>
+
+                <div class="payment-detail-row">
+                    <span>Coupon Discount</span>
+
+                    <strong id="confirmCouponDiscount" style="color:#16834a">
+                        ₹0
+                    </strong>
+                </div>
+
+                <div class="payment-detail-row total-row">
+                    <span>Final Amount</span>
+
+                    <strong id="confirmFinalFare">₹0</strong>
+                </div>
+
+            </div>
+
+            <!-- PAYMENT DETAILS -->
+            <div class="confirmation-payment">
+
+                <h2>Payment Details</h2>
+
+                <div class="payment-detail-row">
+                    <span>Payment Method</span>
+                    <strong id="confirmPayment">-</strong>
+                </div>
+
+                <div class="payment-detail-row">
+                    <span>Transaction ID</span>
+                    <strong id="confirmTransaction">-</strong>
+                </div>
+
+                <div class="payment-detail-row total-row">
+                    <span>Total Amount</span>
+                    <strong id="confirmTotal">₹0</strong>
+                </div>
+
+            </div>
+
+            <p class="demo-note">
+                This is a demo booking confirmation generated by the Tripora project.
+                It is not a real railway or bus ticket.
+            </p>
+
+            <!-- ACTION BUTTONS -->
+            <div class="confirmation-actions">
+
+                <button type="button" id="printButton" class="print-button">
+                    Print Ticket
+                </button>
+
+                <a href="bookings.html" class="my-bookings-button">
+                    My Bookings
+                </a>
+
+                <a href="../index.html" class="home-button">
+                    Back to Home
+                </a>
+
+            </div>
+
+            <!-- Hidden compatibility fields for existing JS -->
+            <div hidden>
+                <span id="confirmPassengers">-</span>
+                <span id="confirmSeats">-</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="../js/fare.js"></script>
+    <script src="../js/confirmation.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,306 @@
+
+/* =================================
+   TABLET AND SMALL LAPTOP
+================================= */
+
+@media (max-width: 1100px) {
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .nav-links {
+        gap: 20px;
+    }
+
+    .hero {
+        min-height: 420px;
+    }
+
+    .search-section {
+        width: 92%;
+    }
+
+    .search-fields {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+
+    .swap-button {
+        display: none;
+    }
+
+    .search-button {
+        width: 100%;
+    }
+
+    .offers-section,
+    .popular-section {
+        width: 92%;
+    }
+
+    .offers-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .route-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .features-section {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .feature-item:nth-child(2) {
+        border-right: none;
+    }
+}
+
+
+/* =================================
+   MOBILE AND TABLET
+================================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        height: auto;
+        min-height: 70px;
+        padding: 14px 5%;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .nav-button {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 390px;
+        padding: 40px 6%;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-content h1 {
+        font-size: 43px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-bottom-label {
+        display: none;
+    }
+
+    .search-section {
+        width: 92%;
+        margin-top: -35px;
+        padding: 22px 18px;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .search-fields {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .search-button {
+        width: 100%;
+    }
+
+    .offers-section,
+    .popular-section {
+        width: 92%;
+    }
+
+    .offers-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .offer-card {
+        min-height: 140px;
+        padding: 15px;
+    }
+
+    .offer-content h3 {
+        font-size: 17px;
+    }
+
+    .offer-visual {
+        font-size: 32px;
+    }
+
+    .route-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .features-section {
+        width: 92%;
+        grid-template-columns: repeat(2, 1fr);
+        padding: 20px 12px;
+    }
+
+    .feature-item {
+        border-right: none;
+        padding: 10px;
+    }
+
+    .footer-top {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links {
+        justify-content: center;
+    }
+}
+
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 480px) {
+
+    .navbar {
+        padding: 13px 4%;
+    }
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .nav-button {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+    .hero {
+        min-height: 350px;
+        padding: 35px 5%;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .hero-tagline {
+        font-size: 10px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .hero-button {
+        padding: 11px 17px;
+        font-size: 12px;
+    }
+
+    .search-section {
+        width: 94%;
+        padding: 20px 14px;
+    }
+
+    .travel-tab {
+        min-width: 95px;
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .search-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .input-wrapper {
+        height: 46px;
+    }
+
+    .search-button {
+        height: 46px;
+    }
+
+    .offers-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .offer-card {
+        min-height: 125px;
+    }
+
+    .route-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title-row h2 {
+        font-size: 18px;
+    }
+
+    .features-section {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-item {
+        border-bottom: 1px solid #e5b5b2;
+        padding: 12px 8px;
+    }
+
+    .feature-item:last-child {
+        border-bottom: none;
+    }
+
+    .footer-links {
+        gap: 15px;
+    }
+}
+
+.search-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.search-subtitle {
+    margin-top: 0;
+}
+
+.offers-section .section-title-row {
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.offers-label {
+    font-size: 9px;
+}
+
+.offer-visual {
+    font-size: 35px;
+}

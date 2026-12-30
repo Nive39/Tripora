@@ -1,0 +1,114 @@
+/* Tripora additional features */
+
+.tp-gradient {
+    background: linear-gradient(90deg, #b84434, #f49a79, #b84434);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: tpGradient 4s linear infinite;
+}
+
+@keyframes tpGradient {
+    to { background-position: 200% center; }
+}
+
+.tp-typing {
+    display: inline-block;
+    min-height: 22px;
+}
+
+.tp-typing::after {
+    content: "|";
+    color: #d9534f;
+    animation: tpBlink .8s infinite;
+}
+
+@keyframes tpBlink {
+    50% { opacity: 0; }
+}
+
+/* Smart journey card */
+.tp-journey {
+    margin: 12px 0;
+    padding: 14px;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 18px;
+    background: rgba(255,238,225,.85);
+    backdrop-filter: blur(12px);
+    color: #23364c;
+    box-shadow: 0 8px 22px rgba(90,45,30,.12);
+}
+
+.tp-journey h3 {
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+
+.tp-route {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.tp-track {
+    height: 5px;
+    background: #e5c6b7;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.tp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #d9534f, #f6a17f);
+    transition: width .35s ease;
+}
+
+.tp-info {
+    font-size: 12px;
+    margin: 5px 0;
+}
+
+.tp-seat-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 8px 0;
+}
+
+.tp-seat {
+    width: 15px;
+    height: 15px;
+    border-radius: 4px;
+    background: #77aa91;
+}
+
+.tp-seat.taken {
+    background: #d9534f;
+}
+
+/* Existing popular routes become interactive */
+.route-card.tp-selectable {
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.route-card.tp-selectable:hover,
+.route-card.tp-selectable:focus-visible {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(185,78,53,.22);
+    outline: 2px solid #d9534f;
+}
+
+.tp-route-card-active {
+    outline: 2px solid #d9534f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tp-gradient, .tp-typing::after {
+        animation: none;
+    }
+}

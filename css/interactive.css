@@ -1,0 +1,103 @@
+/* Typing text */
+.tripora-type {
+    color: #b84434;
+    font-size: 15px;
+    font-weight: 600;
+    min-height: 22px;
+    margin: 8px 0;
+}
+
+.tripora-type::after {
+    content: "|";
+    margin-left: 3px;
+    animation: blinkCursor 0.8s infinite;
+}
+
+@keyframes blinkCursor {
+    50% { opacity: 0; }
+}
+
+
+/* Booking card hover */
+.tripora-card-hover {
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.tripora-card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(95, 47, 32, 0.18);
+}
+
+/* Live route preview */
+.tripora-route-preview {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    margin: 10px 0;
+    border-radius: 14px;
+    background: #f4e3d8;
+    color: #23364c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tripora-route-preview .route-line {
+    position: relative;
+    flex: 1;
+    min-width: 35px;
+    height: 3px;
+    border-radius: 5px;
+    background: #df8c75;
+}
+
+.tripora-route-preview .route-vehicle {
+    position: absolute;
+    top: -12px;
+    animation: routeTravel 2s ease-in-out infinite alternate;
+}
+
+@keyframes routeTravel {
+    from { left: 0; }
+    to { left: calc(100% - 20px); }
+}
+
+/* Button ripple */
+.tripora-ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple-wave {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    pointer-events: none;
+    animation: rippleEffect 0.6s ease-out forwards;
+}
+
+@keyframes rippleEffect {
+    from {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 1;
+    }
+    to {
+        transform: translate(-50%, -50%) scale(25);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tripora-type::after,
+    .route-vehicle,
+    .ripple-wave {
+        animation: none !important;
+    }
+
+    .tripora-glow {
+        display: none;
+    }
+}

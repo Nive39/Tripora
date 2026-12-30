@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tripora | Train Ticket Booking</title>
+
+    <link rel="icon" type="image/png" href="tripora-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body.train-page {
+            margin: 0;
+            font-family: "Manrope", sans-serif;
+            background: linear-gradient(135deg, #e4edf5, #a7bed3);
+            color: #202124;
+            min-height: 100vh;
+        }
+
+        .train-page button,
+        .train-page input,
+        .train-page select {
+            font-family: inherit;
+        }
+
+        .train-page button { cursor: pointer; }
+        .train-page a { text-decoration: none; }
+
+        .train-page .promo-banner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 12px 5%;
+            background: linear-gradient(90deg, #17263b, #344b68);
+            color: white;
+        }
+
+        .train-page .promo-art { font-size: 24px; }
+        .train-page .promo-content { font-size: 14px; }
+        .train-page .promo-content strong { color: #ffd28b; }
+
+        .train-page .promo-rating {
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffda80;
+        }
+
+        .train-page .app-button {
+            background: #d9534f;
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .train-page .close-banner {
+            background: transparent;
+            color: white;
+            border: none;
+            font-size: 23px;
+        }
+
+        .train-page .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            padding: 18px 6%;
+            position: relative;
+            z-index: 100;
+            box-shadow: 0 3px 15px rgba(0,0,0,.08);
+        }
+
+        .train-page .brand {
+            font-size: 32px;
+            font-weight: 800;
+            color: #17263b;
+            letter-spacing: -1.5px;
+        }
+
+        .train-page .brand span { color: #d9534f; }
+
+        .train-page .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .train-page .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 17px;
+            color: #25354a;
+            font-weight: 700;
+            border-radius: 10px;
+            transition: .25s;
+        }
+
+        .train-page .nav-item:hover,
+        .train-page .nav-item.active {
+            background: #fce9e8;
+            color: #c63f40;
+        }
+
+        .train-page .menu-toggle {
+            display: none;
+            background: #17263b;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 18px;
+        }
+
+        .train-page .hero {
+            min-height: 380px;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(10,20,40,.85),
+                    rgba(15,25,45,.35),
+                    rgba(15,25,45,.05)
+                ),
+                url("assets/images/train-background.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .train-page .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 65px 7% 85px;
+            max-width: 720px;
+            color: white;
+        }
+
+        .train-page .hero-content h1 {
+            font-size: clamp(42px, 6vw, 78px);
+            font-weight: 800;
+            line-height: 1.08;
+            margin: 0 0 20px;
+            color: white;
+            letter-spacing: -2px;
+        }
+
+        .train-page .partner,
+        .train-page .welcome-offer {
+            font-size: 17px;
+            font-weight: 600;
+            margin-top: 10px;
+            color: white;
+        }
+
+        .train-page .partner i { margin-right: 8px; }
+
+        .train-page .main-content {
+            position: relative;
+            z-index: 5;
+            width: 90%;
+            max-width: 1450px;
+            margin: -40px auto 0;
+            padding-bottom: 45px;
+        }
+
+        .train-page .search-card {
+            background: white;
+            border-radius: 22px;
+            padding: 26px;
+            box-shadow: 0 12px 35px rgba(20,35,55,.18);
+        }
+
+        .train-page .search-fields {
+            display: grid;
+            grid-template-columns:
+                minmax(0,1fr) 42px minmax(0,1fr) minmax(0,1fr);
+            align-items: center;
+            gap: 14px;
+        }
+
+        .train-page .field {
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            min-width: 0;
+            padding: 15px;
+            border: 1px solid #d8e0e9;
+            border-radius: 12px;
+            background: #f8fafc;
+        }
+
+        .train-page .field:focus-within {
+            border-color: #d9534f;
+            box-shadow: 0 0 0 3px rgba(217,83,79,.12);
+        }
+
+        .train-page .field-icon {
+            color: #d9534f;
+            font-size: 19px;
+            padding-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .train-page .field-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .train-page .field label {
+            display: block;
+            color: #53647a;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            margin-bottom: 7px;
+        }
+
+        .train-page .field input,
+        .train-page .field select {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: #202124;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 3px 0;
+        }
+
+        .train-page .field input::placeholder {
+            color: #8995a4;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .train-page .swap-button {
+            width: 42px;
+            height: 42px;
+            border: 1px solid #e3d2d2;
+            border-radius: 50%;
+            background: #fff1f0;
+            color: #d9534f;
+            font-size: 18px;
+            transition: .2s;
+        }
+
+        .train-page .swap-button:hover {
+            background: #d9534f;
+            color: white;
+            transform: rotate(180deg);
+        }
+
+        .train-page .quick-dates {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 8px;
+        }
+
+        .train-page .quick-dates button {
+            border: 1px solid #d5dce5;
+            background: white;
+            color: #344b68;
+            padding: 5px 11px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .train-page .quick-dates button:hover {
+            background: #17263b;
+            color: white;
+        }
+
+        .train-page .train-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 15px;
+        }
+
+        .train-page .search-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .train-page .cancellation {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .train-page .shield {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            background: #e4f5e9;
+            color: #22844b;
+            border-radius: 50%;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .train-page .cancellation strong {
+            display: block;
+            font-size: 15px;
+            color: #24364c;
+        }
+
+        .train-page .cancellation small {
+            display: block;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .train-page .search-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: linear-gradient(135deg,#e35c57,#bd343c);
+            color: white;
+            border: none;
+            border-radius: 11px;
+            font-size: 16px;
+            font-weight: 800;
+            box-shadow: 0 5px 15px rgba(217,83,79,.3);
+            transition: .2s;
+        }
+
+        .train-page .search-button:hover {
+            transform: translateY(-2px);
+            background: #b93238;
+        }
+
+        .train-page .error-message {
+            color: #c62828;
+            font-size: 13px;
+            margin: 8px 0 0;
+        }
+
+        /* AUTOCOMPLETE DROPDOWN */
+
+        .train-page .station-field {
+            position: relative;
+        }
+
+        .train-page .station-field .suggestions {
+            position: absolute;
+            top: calc(100% + 2px);
+            left: 0;
+            right: 0;
+            width: 100%;
+            background: white;
+            border: 1px solid #e5dcd7;
+            border-radius: 12px;
+            max-height: 230px;
+            overflow-y: auto;
+            z-index: 9999;
+            display: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,.13);
+        }
+
+        .train-page .station-field .suggestions.show {
+            display: block;
+        }
+
+        .train-page .station-option {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            text-align: left;
+            padding: 12px 16px;
+            border: none;
+            border-bottom: 1px solid #f0eeec;
+            background: white;
+            color: #263448;
+            cursor: pointer;
+        }
+
+        .train-page .station-option strong {
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .train-page .station-option small {
+            margin-top: 5px;
+            color: #858585;
+            font-size: 12px;
+        }
+
+        .train-page .station-option:hover {
+            background: #fff0e9;
+        }
+
+        .train-page .no-station {
+            padding: 12px 16px;
+            margin: 0;
+            color: #888;
+            font-size: 13px;
+        }
+
+        .train-page .offers-section {
+            padding: 38px 0 15px;
+        }
+
+        .train-page .offers-section h2 {
+            color: #17263b;
+            font-size: 28px;
+            font-weight: 800;
+            margin: 0 0 20px;
+        }
+
+        .train-page .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(4,minmax(0,1fr));
+            gap: 18px;
+        }
+
+        .train-page .offer-card {
+            position: relative;
+            overflow: hidden;
+            min-height: 175px;
+            padding: 20px;
+            border-radius: 17px;
+            color: white;
+            box-shadow: 0 6px 18px rgba(25,40,60,.15);
+            transition: transform .25s;
+        }
+
+        .train-page .offer-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .train-page .offer-one {
+            background: linear-gradient(135deg,#b83b45,#e87561);
+        }
+
+        .train-page .offer-two {
+            background: linear-gradient(135deg,#193451,#3978a3);
+        }
+
+        .train-page .offer-three {
+            background: linear-gradient(135deg,#176b65,#35a18c);
+        }
+
+        .train-page .offer-four {
+            background: linear-gradient(135deg,#94521e,#db913b);
+        }
+
+        .train-page .offer-badge {
+            display: inline-block;
+            background: rgba(255,255,255,.22);
+            color: white;
+            border-radius: 20px;
+            padding: 5px 10px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .6px;
+        }
+
+        .train-page .offer-card h3 {
+            color: white;
+            font-size: 19px;
+            font-weight: 800;
+            margin: 13px 0 7px;
+        }
+
+        .train-page .offer-card p {
+            color: white;
+            font-size: 13px;
+            line-height: 1.5;
+            margin: 0;
+            max-width: 85%;
+        }
+
+        .train-page .offer-art {
+            position: absolute;
+            right: 12px;
+            bottom: 10px;
+            font-size: 30px;
+        }
+
+        @media (max-width: 1050px) {
+            .train-page .search-fields {
+                grid-template-columns: 1fr 42px 1fr;
+            }
+
+            .train-page .date-field {
+                grid-column: 1 / -1;
+            }
+
+            .train-page .offers-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .train-page .promo-banner {
+                gap: 8px;
+                padding: 10px;
+                font-size: 12px;
+            }
+
+            .train-page .promo-rating { display: none; }
+
+            .train-page .navbar {
+                padding: 12px 5%;
+            }
+
+            .train-page .menu-toggle {
+                display: block;
+            }
+
+            .train-page .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 15px;
+                flex-direction: column;
+                align-items: stretch;
+                box-shadow: 0 8px 15px rgba(0,0,0,.1);
+            }
+
+            .train-page .nav-links.open {
+                display: flex;
+            }
+
+            .train-page .hero {
+                min-height: 280px;
+                background-position: 60% center;
+            }
+
+            .train-page .hero-content {
+                padding: 40px 5% 65px;
+                max-width: 100%;
+            }
+
+            .train-page .hero-content h1 {
+                font-size: 42px;
+                max-width: 280px;
+            }
+
+            .train-page .main-content {
+                width: 94%;
+                margin-top: -20px;
+            }
+
+            .train-page .search-card {
+                padding: 16px;
+            }
+
+            .train-page .search-fields {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .train-page .swap-button {
+                justify-self: center;
+                transform: rotate(90deg);
+            }
+
+            .train-page .date-field {
+                grid-column: auto;
+            }
+
+            .train-page .train-options {
+                grid-template-columns: 1fr;
+            }
+
+            .train-page .search-bottom {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .train-page .search-button {
+                width: 100%;
+            }
+
+            .train-page .offers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .train-page .offers-section h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body class="train-page">
+
+    <!-- PROMO BANNER -->
+
+    <section class="promo-banner" id="promoBanner">
+        <div class="promo-art">🎁</div>
+
+        <div class="promo-content">
+            <strong>Travel More, Save More!</strong>
+            Book your train tickets with Tripora
+        </div>
+
+        <div class="promo-rating">
+            ⭐ 4.8/5 Traveller Rating
+        </div>
+
+        <button class="app-button" type="button" id="offerButton">
+            View Offers
+        </button>
+
+        <button class="close-banner" type="button"
+            id="closeBanner" aria-label="Close banner">
+            ×
+        </button>
+    </section>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <a href="index.html" class="brand">
+            Trip<span>ora</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+            type="button" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="nav-links" id="navLinks">
+
+            <a href="index.html" class="nav-item">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
+
+            <a href="bus.html" class="nav-item">
+                <i class="fa-solid fa-bus"></i> Bus
+            </a>
+
+            <a href="train.html" class="nav-item active">
+                <i class="fa-solid fa-train"></i> Train
+            </a>
+
+            <a href="pages/bookings.html" class="nav-item">
+                <i class="fa-solid fa-ticket"></i> My Bookings
+            </a>
+
+            <a href="login.html" class="nav-item">
+                <i class="fa-solid fa-user"></i> Account
+            </a>
+
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+        <div class="hero-content">
+
+            <h1>Book Train Tickets</h1>
+
+            <div class="partner">
+                <i class="fa-solid fa-train"></i>
+                Easy & Secure Train Booking
+            </div>
+
+            <div class="welcome-offer">
+                ✨ Smart Journey Match
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <section class="search-card">
+
+            <form id="searchForm" autocomplete="off">
+
+                <input type="hidden" name="travelType" value="train">
+
+                <div class="search-fields">
+
+                    <!-- FROM STATION -->
+
+                    <div class="field station-field">
+
+                        <span class="field-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </span>
+
+                        <div class="field-content">
+
+                            <label for="from">From Station</label>
+
+                            <input type="text"
+                                id="from"
+                                name="from"
+                                placeholder="Enter departure station"
+                                autocomplete="off"
+                                required>
+
+                        </div>
+
+                        <div class="suggestions"
+                            id="fromSuggestions"></div>
+
+                    </div>
+
+                    <!-- SWAP BUTTON -->
+
+                    <button type="button"
+                        class="swap-button"
+                        id="swapButton"
+                        aria-label="Swap stations">
+
+                        <i class="fa-solid fa-right-left"></i>
+
+                    </button>
+
+                    <!-- TO STATION -->
+
+                    <div class="field station-field">
+
+                        <span class="field-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </span>
+
+                        <div class="field-content">
+
+                            <label for="to">To Station</label>
+
+                            <input type="text"
+                                id="to"
+                                name="to"
+                                placeholder="Enter arrival station"
+                                autocomplete="off"
+                                required>
+
+                        </div>
+
+                        <div class="suggestions"
+                            id="toSuggestions"></div>
+
+                    </div>
+
+                    <!-- JOURNEY DATE -->
+
+                    <div class="field date-field">
+
+                        <span class="field-icon">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+
+                        <div class="field-content">
+
+                            <label for="travelDate">Journey Date</label>
+
+                            <input type="date"
+                                id="travelDate"
+                                name="travelDate"
+                                required>
+
+                            <div class="quick-dates">
+
+                                <button type="button" data-days="0">
+                                    Today
+                                </button>
+
+                                <button type="button" data-days="1">
+                                    Tomorrow
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="train-options">
+
+                    <!-- PASSENGERS -->
+
+                    <div class="field">
+
+                        <span class="field-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </span>
+
+                        <div class="field-content">
+
+                            <label for="passengers">
+                                Passengers
+                            </label>
+
+                            <select id="passengers" name="passengers">
+
+                                <option value="1">1 Passenger</option>
+                                <option value="2">2 Passengers</option>
+                                <option value="3">3 Passengers</option>
+                                <option value="4">4 Passengers</option>
+                                <option value="5">5 Passengers</option>
+                                <option value="6">6 Passengers</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- UPDATED TRAIN CLASS -->
+
+                    <div class="field">
+
+                        <span class="field-icon">
+                            <i class="fa-solid fa-chair"></i>
+                        </span>
+
+                        <div class="field-content">
+
+                            <label for="travelClass">
+                                Travel Class
+                            </label>
+
+                            <select id="travelClass"
+                                name="travelClass" required>
+
+                                <option value="">Select Class</option>
+
+                                <option value="2S">
+                                    Second Sitting (2S)
+                                </option>
+
+                                <option value="SL">
+                                    Sleeper (SL)
+                                </option>
+
+                                <option value="3A">
+                                    3 AC (3A)
+                                </option>
+
+                                <option value="2A">
+                                    2 AC (2A)
+                                </option>
+
+                                <option value="1A">
+                                    1 AC (1A)
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="error-message"
+                    id="searchMessage"></p>
+
+                <div class="search-bottom">
+
+                    <div class="cancellation">
+
+                        <div class="shield">✓</div>
+
+                        <div>
+                            <strong>Secure Booking</strong>
+                            <small>
+                                Easy ticket booking with Tripora
+                            </small>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="search-button">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Search Trains
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- TRAIN OFFERS -->
+
+        <section class="offers-section" id="offers">
+
+            <h2>Exclusive Train Offers</h2>
+
+            <div class="offers-grid">
+
+                <div class="offer-card offer-one">
+
+                    <span class="offer-badge">
+                        WELCOME OFFER
+                    </span>
+
+                    <h3>First Train Booking</h3>
+
+                    <p>Explore your first journey with Tripora.</p>
+
+                    <span class="offer-art">🎁</span>
+
+                </div>
+
+                <div class="offer-card offer-two">
+
+                    <span class="offer-badge">
+                        SPECIAL OFFER
+                    </span>
+
+                    <h3>Weekend Travel</h3>
+
+                    <p>Plan your weekend train journey.</p>
+
+                    <span class="offer-art">🚆</span>
+
+                </div>
+
+                <div class="offer-card offer-three">
+
+                    <span class="offer-badge">
+                        STUDENT OFFER
+                    </span>
+
+                    <h3>Student Special</h3>
+
+                    <p>Discover student travel offers.</p>
+
+                    <span class="offer-art">🎓</span>
+
+                </div>
+
+                <div class="offer-card offer-four">
+
+                    <span class="offer-badge">
+                        TRAVEL DEAL
+                    </span>
+
+                    <h3>Family Journey</h3>
+
+                    <p>Book your family tickets together.</p>
+
+                    <span class="offer-art">👨‍👩‍👧‍👦</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- JAVASCRIPT FILES -->
+
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/station-autocomplete.js"></script>
+
+    <script>
+
+        // CLOSE PROMO BANNER
+
+        document.getElementById("closeBanner")
+            .addEventListener("click", function () {
+
+                document.getElementById("promoBanner")
+                    .style.display = "none";
+
+            });
+
+        // VIEW OFFERS
+
+        document.getElementById("offerButton")
+            .addEventListener("click", function () {
+
+                document.getElementById("offers")
+                    .scrollIntoView({
+                        behavior: "smooth"
+                    });
+
+            });
+
+        // MOBILE MENU
+
+        document.getElementById("menuToggle")
+            .addEventListener("click", function () {
+
+                document.getElementById("navLinks")
+                    .classList.toggle("open");
+
+            });
+
+        // QUICK DATE SELECTION
+
+        document.querySelectorAll("[data-days]")
+            .forEach(function (button) {
+
+                button.addEventListener("click", function () {
+
+                    const date = new Date();
+
+                    date.setDate(
+                        date.getDate() + Number(this.dataset.days)
+                    );
+
+                    const year = date.getFullYear();
+
+                    const month = String(
+                        date.getMonth() + 1
+                    ).padStart(2, "0");
+
+                    const day = String(
+                        date.getDate()
+                    ).padStart(2, "0");
+
+                    document.getElementById("travelDate").value =
+                        `${year}-${month}-${day}`;
+
+                });
+
+            });
+
+        // SWAP STATIONS
+
+        document.getElementById("swapButton")
+            .addEventListener("click", function () {
+
+                const from = document.getElementById("from");
+                const to = document.getElementById("to");
+
+                const temp = from.value;
+
+                from.value = to.value;
+                to.value = temp;
+
+            });
+
+        // MINIMUM JOURNEY DATE
+
+        const travelDate = document.getElementById("travelDate");
+        const today = new Date();
+
+        travelDate.min = [
+            today.getFullYear(),
+            String(today.getMonth() + 1).padStart(2, "0"),
+            String(today.getDate()).padStart(2, "0")
+        ].join("-");
+
+    </script>
+
+</body>
+</html>

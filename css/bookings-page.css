@@ -1,0 +1,317 @@
+/* ==========================================
+   TRIPORA - MY BOOKINGS PAGE
+========================================== */
+
+.bookings-page {
+    max-width: 1250px;
+    margin: 25px auto;
+    padding: 20px;
+    min-height: 75vh;
+}
+
+.bookings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px;
+    background: #ffffff;
+    border-radius: 14px;
+    margin-bottom: 20px;
+}
+
+.bookings-header h1 {
+    font-size: 26px;
+    color: #202124;
+    margin: 0;
+}
+
+.bookings-header p {
+    color: #666;
+    margin-top: 6px;
+}
+
+.refresh-bookings {
+    border: none;
+    background: #fce5e3;
+    color: #d9534f;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.refresh-bookings:hover {
+    background: #d9534f;
+    color: white;
+}
+
+.empty-bookings {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 35px 20px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+.cat-illustration {
+    width: 230px;
+    max-width: 100%;
+    margin: 0 auto 15px;
+}
+
+.cat-illustration svg {
+    width: 100%;
+    display: block;
+}
+
+.empty-bookings h2 {
+    font-size: 21px;
+    color: #202124;
+    margin: 10px 0 5px;
+}
+
+.empty-bookings p {
+    font-size: 16px;
+    color: #555;
+    margin: 5px 0 22px;
+}
+
+.booking-start-button {
+    display: inline-block;
+    background: #f8d8d5;
+    color: #202124;
+    padding: 13px 45px;
+    border-radius: 30px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.booking-start-button:hover {
+    background: #d9534f;
+    color: white;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.nav-links a i {
+    margin-right: 6px;
+}
+
+@media (max-width: 600px) {
+
+    .bookings-page {
+        padding: 12px;
+    }
+
+    .bookings-header h1 {
+        font-size: 21px;
+    }
+
+    .cat-illustration {
+        width: 180px;
+    }
+
+    .empty-bookings {
+        padding: 25px 15px;
+    }
+}
+.account-layout {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    gap: 20px;
+    padding: 20px;
+    align-items: start;
+}
+
+.profile-sidebar {
+    background: #fff;
+    border-radius: 18px;
+    padding: 18px;
+}
+
+.profile-banner {
+    background: linear-gradient(
+        120deg, #151c30, #39447b
+    );
+    color: white;
+    padding: 22px;
+    border-radius: 16px;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.profile-avatar {
+    font-size: 32px;
+}
+
+.profile-banner h3 {
+    margin: 8px 0 3px;
+}
+
+.profile-banner p {
+    font-size: 13px;
+    margin: 0;
+}
+
+.language-section,
+.profile-details {
+    margin-top: 25px;
+}
+
+.language-section h2,
+.profile-details h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.language-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.language-btn {
+    padding: 9px 12px;
+    border: 1px solid #ccc;
+    background: white;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.language-btn.selected {
+    background: #d9534f;
+    color: white;
+    border-color: #d9534f;
+}
+
+.profile-menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px;
+    border-radius: 30px;
+    text-decoration: none;
+    color: #202124;
+    font-weight: 600;
+}
+
+.profile-menu.active {
+    background: #f8d8d5;
+}
+
+.account-layout .bookings-page {
+    width: 100%;
+    margin: 0;
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    .account-layout {
+        grid-template-columns: 1fr;
+        padding: 10px;
+    }
+}
+.account-layout {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    gap: 20px;
+    padding: 20px;
+    align-items: start;
+}
+
+.profile-sidebar {
+    background: #fff;
+    border-radius: 18px;
+    padding: 18px;
+}
+
+.profile-banner {
+    background: linear-gradient(
+        120deg, #151c30, #39447b
+    );
+    color: white;
+    padding: 22px;
+    border-radius: 16px;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.profile-avatar {
+    font-size: 32px;
+}
+
+.profile-banner h3 {
+    margin: 8px 0 3px;
+}
+
+.profile-banner p {
+    font-size: 13px;
+    margin: 0;
+}
+
+.language-section,
+.profile-details {
+    margin-top: 25px;
+}
+
+.language-section h2,
+.profile-details h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.language-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.language-btn {
+    padding: 9px 12px;
+    border: 1px solid #ccc;
+    background: white;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.language-btn.selected {
+    background: #d9534f;
+    color: white;
+    border-color: #d9534f;
+}
+
+.profile-menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px;
+    border-radius: 30px;
+    text-decoration: none;
+    color: #202124;
+    font-weight: 600;
+}
+
+.profile-menu.active {
+    background: #f8d8d5;
+}
+
+.account-layout .bookings-page {
+    width: 100%;
+    margin: 0;
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    .account-layout {
+        grid-template-columns: 1fr;
+        padding: 10px;
+    }
+}

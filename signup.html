@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tripora | Create Account</title>
+
+    <link rel="stylesheet" href="css/signup.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <main class="signup-screen">
+
+        <a href="login.html" class="back-link">← Back to Login</a>
+
+        <section class="signup-card">
+
+            <a href="login.html" class="logo">✦ TRIPORA<span>.</span></a>
+
+            <p class="eyebrow">START YOUR JOURNEY</p>
+
+            <h1>Create Account</h1>
+
+            <p class="description">
+                Join Tripora and make your next journey memorable.
+            </p>
+
+            <form id="signupForm">
+
+                <div class="input-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your personal email" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Create a password" minlength="6" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Re-enter your password" minlength="6" required>
+                </div>
+
+                <button type="submit" class="signup-button">
+                    CREATE ACCOUNT →
+                </button>
+
+                <p id="signupMessage" aria-live="polite"></p>
+
+            </form>
+
+            <p class="login-text">
+                Already have an account?
+                <a href="login.html">Sign In</a>
+            </p>
+
+        </section>
+
+        <p class="footer-text">
+            © 2026 Tripora. Travel beyond boundaries.
+        </p>
+
+    </main>
+
+    <script src="js/signup.js"></script>
+</body>
+</html>

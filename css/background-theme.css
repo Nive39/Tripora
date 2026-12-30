@@ -1,0 +1,15 @@
+
+/* TRIPORA - INNER PAGES BACKGROUND */
+
+body {
+    background: linear-gradient(
+        135deg,
+        #fff5eb 0%,
+        #f8e4d2 50%,
+        #f1d5bd 100%
+    ) !important;
+
+    background-image: none !important;
+    background-attachment: fixed !important;
+    min-height: 100vh;
+}

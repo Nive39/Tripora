@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tripora Services Generator</title>
+</head>
+<body>
+    <h2>Tripora - Services JSON Generator</h2>
+    <button onclick="generateServices()">Generate services.json</button>
+    <p id="status"></p>
+
+    <script>
+    const routes = [
+        ["MAS","MGR Chennai Central","SBC","KSR Bengaluru",350,403,19250,["Arakkonam","Katpadi","Jolarpettai"]],
+        ["MAS","MGR Chennai Central","CBE","Coimbatore",500,575,27500,["Villupuram","Salem","Erode"]],
+        ["MAS","MGR Chennai Central","MDU","Madurai",460,529,25300,["Villupuram","Trichy","Dindigul"]],
+        ["MAS","MGR Chennai Central","TPJ","Tiruchirappalli",330,380,18150,["Chengalpattu","Villupuram","Vriddhachalam"]],
+        ["MAS","MGR Chennai Central","TVC","Thiruvananthapuram",790,909,43450,["Trichy","Madurai","Tirunelveli"]],
+        ["MAS","MGR Chennai Central","COK","Ernakulam",690,794,37950,["Salem","Coimbatore","Palakkad"]],
+        ["MAS","MGR Chennai Central","HYB","Hyderabad",630,725,34650,["Nellore","Vijayawada"]],
+        ["MAS","MGR Chennai Central","MYS","Mysuru",480,552,26400,["Vellore","Bengaluru","Mandya"]],
+        ["CBE","Coimbatore","MDU","Madurai",215,247,11825,["Palladam","Dharapuram","Oddanchatram"]],
+        ["CBE","Coimbatore","SBC","KSR Bengaluru",365,420,20075,["Salem","Dharmapuri","Hosur"]],
+        ["CBE","Coimbatore","COK","Ernakulam",190,218,10450,["Palakkad","Thrissur"]],
+        ["MDU","Madurai","TPJ","Tiruchirappalli",135,155,7425,["Dindigul","Manapparai"]],
+        ["MDU","Madurai","TVC","Thiruvananthapuram",300,345,16500,["Virudhunagar","Tirunelveli","Nagercoil"]],
+        ["TPJ","Tiruchirappalli","SBC","KSR Bengaluru",420,483,23100,["Namakkal","Salem","Hosur"]],
+        ["TPJ","Tiruchirappalli","COK","Ernakulam",390,449,21450,["Karur","Coimbatore","Palakkad","Thrissur"]],
+        ["SBC","KSR Bengaluru","MYS","Mysuru",145,167,7975,["Ramanagara","Channapatna","Mandya"]],
+        ["SBC","KSR Bengaluru","HYB","Hyderabad",570,656,31350,["Anantapur","Kurnool","Mahbubnagar"]],
+        ["SBC","KSR Bengaluru","GOA","Madgaon",590,679,32450,["Tumakuru","Hubballi","Dharwad","Belagavi"]],
+        ["HYB","Hyderabad","VSKP","Visakhapatnam",620,713,34100,["Suryapet","Vijayawada","Rajahmundry"]],
+        ["COK","Ernakulam","TVC","Thiruvananthapuram",210,242,11550,["Alappuzha","Kayamkulam","Kollam"]]
+    ];
+
+    const busNames = [
+        "GreenLine Travels",
+        "KPN Travels",
+        "SETC Express",
+        "National Travels",
+        "SRM Travels",
+        "CityLink Travels",
+        "Royal Roadways"
+    ];
+
+    const trainNames = [
+        "Intercity Express",
+        "Superfast Express",
+        "Passenger Express",
+        "Chennai Mail",
+        "Regional Express",
+        "Coastal Express",
+        "Day Express"
+    ];
+
+    const busTimes = [
+        "06:00","08:30","11:00","14:00",
+        "18:00","20:30","22:00"
+    ];
+
+    const trainTimes = [
+        "05:30","08:00","11:30","14:00",
+        "17:30","20:00","22:15"
+    ];
+
+    function addHours(time, hours) {
+        const [h,m] = time.split(":").map(Number);
+        const total = (h * 60 + m + Math.round(hours * 60)) % 1440;
+
+        return String(Math.floor(total / 60)).padStart(2,"0")
+            + ":" +
+            String(total % 60).padStart(2,"0");
+    }
+
+    function generateServices() {
+        const services = [];
+
+        routes.forEach((route, index) => {
+            const [
+                fromCode, fromName,
+                toCode, toName,
+                distance, busFare, trainFare, stops
+            ] = route;
+
+            const routeNumber = index + 1;
+
+            // BUS SERVICES - 7 PER ROUTE
+
+            for (let j = 0; j < 7; j++) {
+                const multiplier = [
+                    1,1.07,1.13,1.20,1.28,1.36,1.44
+                ][j];
+
+                const duration = Math.max(3.5, distance / 55);
+
+                services.push({
+                    id: j === 0
+                        ? `B${String(routeNumber).padStart(3,"0")}`
+                        : `B${String(routeNumber).padStart(3,"0")}-${j+1}`,
+
+                    type: "bus",
+                    name: busNames[j],
+                    number: `BUS${100 + routeNumber}-${j+1}`,
+
+                    from: {
+                        code: fromCode,
+                        name: fromName
+                    },
+
+                    to: {
+                        code: toCode,
+                        name: toName
+                    },
+
+                    distanceKm: distance,
+                    depart: busTimes[j],
+                    arrive: addHours(
+                        busTimes[j],
+                        duration + (j % 3) * 0.25
+                    ),
+
+                    runningDays: [1,2,3,4,5,6,7],
+
+                    price: Math.round(busFare * multiplier),
+                    seats: 24,
+                    available: [24,21,18,16,12,9,6][j],
+
+                    amenities: [
+                        "AC",
+                        "Water Bottle",
+                        "Charging Point"
+                    ],
+
+                    busType: [
+                        "AC Sleeper",
+                        "AC Seater",
+                        "Volvo AC Sleeper",
+                        "AC Semi-Sleeper"
+                    ][j % 4],
+
+                    stops: stops
+                });
+            }
+
+            // TRAIN SERVICES - 7 PER ROUTE
+
+            const ratios = {
+                "2S": 0.6363636364,
+                "SL": 1,
+                "3A": 2.6363636364,
+                "2A": 3.7272727273,
+                "1A": 6.3636363636
+            };
+
+            for (let j = 0; j < 7; j++) {
+                const isSuperfast = j === 1 || j === 3 || j === 5;
+
+                const available = {
+                    "2S": Math.max(8, 80 - j * 7),
+                    "SL": Math.max(6, 58 - j * 6),
+                    "3A": Math.max(2, 12 - j),
+                    "2A": Math.max(1, 4 - Math.floor(j / 3)),
+                    "1A": Math.max(1, 2 - Math.floor(j / 4))
+                };
+
+                const multiplier = [
+                    1,1,1.04,1.08,1.12,1.16,1.20
+                ][j];
+
+                const classes = {};
+
+                Object.keys(ratios).forEach(className => {
+                    classes[className] = {
+                        fare: Math.round(
+                            trainFare * ratios[className] * multiplier / 50
+                        ) * 50,
+                        available: available[className]
+                    };
+                });
+
+                const selectedClass = j % 2 === 0 ? "SL" : "3A";
+
+                const duration = Math.max(
+                    2.8,
+                    distance / (68 + j * 2)
+                );
+
+                services.push({
+                    id: j === 0
+                        ? `T${String(routeNumber).padStart(3,"0")}1`
+                        : j === 1
+                        ? `T${String(routeNumber).padStart(3,"0")}2`
+                        : `T${String(routeNumber).padStart(3,"0")}-${j+1}`,
+
+                    type: "train",
+                    name: trainNames[j],
+                    number: String(12602 + (index * 7) + j),
+
+                    from: {
+                        code: fromCode,
+                        name: fromName
+                    },
+
+                    to: {
+                        code: toCode,
+                        name: toName
+                    },
+
+                    distanceKm: distance,
+                    depart: trainTimes[j],
+                    arrive: addHours(trainTimes[j], duration),
+
+                    runningDays: [1,2,3,4,5,6,7],
+
+                    class: selectedClass,
+                    price: Math.round(
+                        classes[selectedClass].fare / 100
+                    ),
+
+                    seats: 32,
+                    superfast: isSuperfast,
+                    classes: classes,
+
+                    amenities: isSuperfast
+                        ? ["Charging Point","Water","Pantry"]
+                        : ["Charging Point","Water"],
+
+                    stops: stops
+                });
+            }
+        });
+
+        const json = JSON.stringify(services, null, 2);
+
+        const blob = new Blob(
+            [json],
+            { type: "application/json" }
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "services.json";
+        link.click();
+
+        URL.revokeObjectURL(url);
+
+        document.getElementById("status").textContent =
+            "Success! 280 services generated.";
+    }
+    </script>
+</body>
+</html>
